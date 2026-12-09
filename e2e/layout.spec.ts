@@ -12,11 +12,11 @@ async function expectInViewport(page: Page, testId: string | null, selector?: st
   expect(box!.y + box!.height).toBeLessThanOrEqual(vp.height + 0.5);
 }
 
-for (const vp of [{ width: 360, height: 740 }, { width: 1440, height: 900 }]) {
-  test(`step 1: canvas and play button inside first viewport at ${vp.width}x${vp.height}`, async ({ page }) => {
+for (const theme of ['candy', 'storybook', 'bold']) for (const vp of [{ width: 360, height: 740 }, { width: 1440, height: 900 }]) {
+  test(`step 1 [${theme}]: canvas and play button inside first viewport at ${vp.width}x${vp.height}`, async ({ page }) => {
     await page.setViewportSize(vp);
     await seedSession(page, 0);
-    await page.goto('/');
+    await page.goto(`/?theme=${theme}`);
     await page.getByTestId('home-resume').click();
     await waitSceneReady(page);
     await expectInViewport(page, null, 'canvas');
@@ -24,9 +24,9 @@ for (const vp of [{ width: 360, height: 740 }, { width: 1440, height: 900 }]) {
     await expectInViewport(page, 'move-text');
   });
 
-  test(`setup: canvas and play button inside first viewport at ${vp.width}x${vp.height}`, async ({ page }) => {
+  test(`setup [${theme}]: canvas and play button inside first viewport at ${vp.width}x${vp.height}`, async ({ page }) => {
     await page.setViewportSize(vp);
-    await page.goto('/');
+    await page.goto(`/?theme=${theme}`);
     await page.getByTestId('home-start').click();
     await waitSceneReady(page);
     await expectInViewport(page, null, 'canvas');

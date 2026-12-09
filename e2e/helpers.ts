@@ -7,7 +7,7 @@ export const VIEWPORTS = [
 ] as const;
 
 export const SESSION_KEY = 'ease-rubik:session';
-export const QA_DIR = 'docs/qa/3';
+export const QA_DIR = 'docs/qa/4';
 
 export async function seedSession(page: Page, stageIndex: number, seed = 12345): Promise<void> {
   await page.addInitScript(
@@ -26,18 +26,13 @@ export async function playStepToEnd(page: Page, timeout = 150_000): Promise<void
   await page.getByTestId('step-next-stage').waitFor({ timeout });
 }
 
-/**
- * Waits until the WebGL canvas exists and has had time to mount the scene.
- * Clicking play before the scene is ready stalls playback (see docs/qa/3/REPORT.md, issue 1).
- */
+/** Waits until the WebGL canvas is visible. */
 export async function waitSceneReady(page: Page): Promise<void> {
   await page.locator('canvas').first().waitFor({ state: 'visible' });
-  await page.waitForTimeout(3000);
 }
 
-/** Starts the Setup scramble at 1.5x once the scene is ready. */
+/** Starts the Setup scramble at 1.5x. Clicks immediately: the scramble-stall race is fixed. */
 export async function startScramble(page: Page): Promise<void> {
-  await waitSceneReady(page);
   await page.getByTestId('setup-scramble').click();
   await page.getByTestId('speed-1.5').click();
 }

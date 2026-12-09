@@ -33,3 +33,11 @@
 - a11y e2e passes: fonts >= 18px, touch targets >= 48px, no horizontal scroll at 3 viewports. Reduced-motion e2e passes.
 - BLOCKING: Step screen never shows cube + controls together (page scrolls). Default speed 0.5x is too slow. Delegated to ui-pages (layout rewrite: flex column on phone, 2 columns on wide).
 - Open: full-flow e2e is very slow (first run >300s timeout); the agent's final run was still in progress; screens spec for Finish/step8 not yet re-run.
+
+## Iteration 3-4 — layout fixes, race fix, theme variants (all e2e green)
+- Root cause of Setup stall: scene snapped to target on first load without reporting; fixed in CubeScene/controller (load returns snappedToTarget -> onPositionReached). Regression e2e added.
+- Step/Setup fit one viewport at 360x740 in all 3 themes (layout.spec). Full flow Home->8 steps->Finish passes (~1.3 min). a11y, keyboard, reduced-motion pass. Contrast >= 4.5:1 computed in all themes.
+- Self-hosted fonts via @fontsource (no CDN). Themes: candy (Fredoka+Nunito), storybook (Baloo 2+Atkinson), bold (Lilita One+Nunito).
+- Known minor: bold "1,5x" wraps at 360; yellow cube on yellow tint (candy/bold); next-move arrow not seen in 0.5x capture timing (seen earlier in docs/qa/2); confetti overlaps toggle on Finish 360.
+- CHECKPOINT: waiting for user's visual direction pick (docs/qa/4/variants/compare-*.png).
+- Note: node_modules/ was accidentally created on the host by a npm run (gitignored); user should delete it.

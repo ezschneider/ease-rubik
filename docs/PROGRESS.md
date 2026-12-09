@@ -21,3 +21,9 @@
 - Decision: own synchronous move tables (cubing's 3x3 def is async), verified against cubing.
 - Avg moves/stage: daisy 5.5, white-cross 5.9, white-corners 47.9, second-layer 32, yellow-cross 8.8, yellow-edges 8.7, corners-position 11.9, corners-orient 35.6 (~156 total).
 - Next: scene-3d + ui-pages in parallel against the contract in src/scene/types.ts.
+
+## Iteration 2 — scene + UI integrated (unit-green, not yet visually verified)
+- Real R3F cartoon cube (toon gradient, outlines, turn animation, arrows, color-blind symbols, 3 themes) and full pt-BR flow (Home/Setup/8 steps/Finish). 105 tests pass.
+- Decision: CubeCanvas defaults its theme to <html data-theme> (integration fix); ?theme=candy|storybook|bold switches presets.
+- Open: nothing verified in a browser yet; touchAction:none on canvas may block page scroll on phones.
+- Next: visual-qa writes e2e + screenshots, reviews.

@@ -57,9 +57,11 @@ export function CubeScene({
   }, [controller, position, speed, reducedMotion, onPositionReached]);
   useLayoutEffect(() => {
     // Snaps when the move list or base state changed (content-compared, so new array identities are harmless).
-    controller.load(baseState, moves, position, !loadedOnce.current);
+    // A snap that lands exactly on the target never animates, so tell the UI (it advances on reports).
+    const snappedToTarget = controller.load(baseState, moves, position, !loadedOnce.current);
+    if (snappedToTarget) onPositionReached(position);
     loadedOnce.current = true;
-  }, [controller, baseState, moves, position]);
+  }, [controller, baseState, moves, position, onPositionReached]);
   useLayoutEffect(() => {
     controller.setMaterials(stickers.byColor);
   }, [controller, stickers]);

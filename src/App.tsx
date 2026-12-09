@@ -82,6 +82,7 @@ export default function App() {
             seed={seed}
             colorBlind={colorBlind}
             reducedMotion={reducedMotion}
+            initialSpeed={speed}
             onReady={() => goToStage(0)}
           />
         )}

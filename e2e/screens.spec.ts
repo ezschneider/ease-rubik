@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { QA_DIR, VIEWPORTS, seedSession, waitScrambleDone } from './helpers';
+import { QA_DIR, VIEWPORTS, seedSession, startScramble, waitSceneReady, waitScrambleDone } from './helpers';
 
+// No scrolling before shots: the first viewport must already show cube + move text + controls.
 for (const vp of VIEWPORTS) {
   test(`screenshots at ${vp.name}`, async ({ page }) => {
     await page.setViewportSize({ width: vp.width, height: vp.height });
@@ -11,33 +12,24 @@ for (const vp of VIEWPORTS) {
     await shot('home');
 
     await page.getByTestId('home-start').click();
-    await page.waitForTimeout(800);
+    await waitSceneReady(page);
     await shot('setup');
-    await page.getByTestId('setup-scramble').click();
-    await page.getByTestId('speed-1.5').click();
-    await page.waitForTimeout(1200);
-    await shot('setup-scrambling');
+    await startScramble(page);
     await waitScrambleDone(page);
     await page.waitForTimeout(800);
     await shot('setup-done');
 
-    // Step 1 from a fresh session (seed fixed so the cube is deterministic).
-    await page.evaluate(() =>
-      localStorage.setItem('ease-rubik:session', JSON.stringify({ seed: 12345, stageIndex: 0 })),
-    );
-    await page.reload();
+    // Step 1 from a fixed session so the cube is deterministic.
+    await seedSession(page, 0);
+    await page.goto('/');
     await page.getByTestId('home-resume').click();
-    await page.waitForTimeout(1200);
+    await waitSceneReady(page);
     await shot('step1-start');
     await page.getByTestId('speed-0.5').click();
     await page.getByTestId('control-play').click();
     await page.waitForTimeout(500);
     await shot('step1-mid-move');
-    await page.getByTestId('control-play').click();
-    await page.waitForTimeout(2500);
-    await shot('step1-paused-arrow');
 
-    // Color-blind toggle.
     if (vp.name === '360x740') {
       await page.getByRole('checkbox').check();
       await page.waitForTimeout(800);
@@ -45,19 +37,18 @@ for (const vp of VIEWPORTS) {
       await page.getByRole('checkbox').uncheck();
     }
 
-    // Later step: stage 5 of 8.
     await seedSession(page, 4);
     await page.goto('/');
     await page.getByTestId('home-resume').click();
-    await page.waitForTimeout(1200);
+    await waitSceneReady(page);
     await shot('step5-start');
     await page.getByRole('button', { name: /não ficou igual/i }).click();
     await shot('step5-help');
 
-    // Finish: play the last stage at 1.5x.
     await seedSession(page, 7);
     await page.goto('/');
     await page.getByTestId('home-resume').click();
+    await waitSceneReady(page);
     await page.getByTestId('speed-1.5').click();
     await page.getByTestId('control-play').click();
     await page.getByTestId('step-next-stage').waitFor({ timeout: 150_000 });

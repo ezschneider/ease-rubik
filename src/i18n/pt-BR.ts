@@ -13,10 +13,10 @@ export const ptBR = {
     holdTitle: 'Como segurar o cubo',
     holdBody:
       'Segure o cubo com o centro amarelo virado para cima e o centro verde virado para você. Sempre que um giro falar "direita", "esquerda", "cima", "baixo" ou "frente", é nesse jeito de segurar que ele vale.',
-    scrambleIntro: 'Aperte "Embaralhar" e copie cada giro no seu cubo de verdade, um de cada vez.',
+    scrambleIntro: 'Aperte "Embaralhar" e copie cada giro no seu cubo.',
     scramble: 'Embaralhar',
     ready: 'Estou pronto',
-    doneHint: 'Pronto! Seu cubo está igual ao da tela? Então vamos começar!',
+    doneHint: 'Igual ao da tela? Então vamos!',
     mismatchHint: 'Se o seu cubo ficou diferente, use "Giro anterior" e copie de novo com calma.',
   },
   step: {
@@ -49,6 +49,7 @@ export const ptBR = {
     play: 'Tocar',
     pause: 'Pausar',
     resume: 'Continuar',
+    again: 'Ver de novo',
     replay: 'Repetir',
     prev: 'Giro anterior',
     next: 'Próximo giro',

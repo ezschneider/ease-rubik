@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { createSolved, seededScramble } from '../cube';
-import { CubeCanvas } from '../scene';
+import { CubeCanvas, type Speed } from '../scene';
 import { ptBR } from '../i18n/pt-BR.ts';
 import { moveToWords } from '../components/moveWords.ts';
 import { usePlayback } from '../components/playback.ts';
@@ -11,13 +11,14 @@ interface Props {
   seed: number;
   colorBlind: boolean;
   reducedMotion: boolean;
+  initialSpeed: Speed;
   onReady: () => void;
 }
 
-export function SetupPage({ seed, colorBlind, reducedMotion, onReady }: Props) {
+export function SetupPage({ seed, colorBlind, reducedMotion, initialSpeed, onReady }: Props) {
   const scramble = useMemo(() => seededScramble(seed), [seed]);
   const base = useMemo(() => createSolved(), []);
-  const pb = usePlayback(scramble.length);
+  const pb = usePlayback(scramble.length, 0, initialSpeed);
   const { position, playing, speed } = pb.state;
   const started = position > 0 || playing;
   const done = position >= scramble.length;
@@ -31,7 +32,7 @@ export function SetupPage({ seed, colorBlind, reducedMotion, onReady }: Props) {
   });
 
   return (
-    <section className="screen step-screen">
+    <section className="screen step-screen setup-screen">
       <div className="step-head">
         <h1 className="display h1">{ptBR.setup.title}</h1>
       </div>
@@ -50,10 +51,11 @@ export function SetupPage({ seed, colorBlind, reducedMotion, onReady }: Props) {
         />
       </div>
       <div className="panel">
-        <div className="card move-card">
-          <h2 className="display h2">{ptBR.setup.holdTitle}</h2>
+        <details className="card move-card hold">
+          <summary>{ptBR.setup.holdTitle}</summary>
           <p>{ptBR.setup.holdBody}</p>
-        </div>
+          <p className="hint">{ptBR.setup.mismatchHint}</p>
+        </details>
         {!started ? (
           <>
             <p>{ptBR.setup.scrambleIntro}</p>
@@ -66,7 +68,7 @@ export function SetupPage({ seed, colorBlind, reducedMotion, onReady }: Props) {
             <p className="move-now" data-testid="move-text">
               {words}
             </p>
-            <p className="hint">{ptBR.step.moveOf(position, scramble.length)}</p>
+            {!done && <p className="hint">{ptBR.step.moveOf(position, scramble.length)}</p>}
             <div className="sr-only" aria-live="polite">
               {words}
             </div>
@@ -80,13 +82,13 @@ export function SetupPage({ seed, colorBlind, reducedMotion, onReady }: Props) {
               onNext={pb.next}
               onReplay={pb.replay}
               onSpeed={pb.setSpeed}
+              hideSpeed={done}
             />
           </>
         )}
         {done && (
           <>
             <p>{ptBR.setup.doneHint}</p>
-            <p className="hint">{ptBR.setup.mismatchHint}</p>
             <button type="button" className="btn btn-primary pop" data-testid="setup-ready" onClick={onReady}>
               {ptBR.setup.ready}
             </button>

@@ -77,9 +77,9 @@ export class TurnController {
    * more than one move away (or on first load); with target 0 or 1 it starts at the base and
    * animates (so a freshly loaded stage can play its first move).
    */
-  load(baseState: CubeState, moves: readonly Move[], target: number, firstLoad: boolean): void {
+  load(baseState: CubeState, moves: readonly Move[], target: number, firstLoad: boolean): boolean {
     const key = `${Array.from(baseState).join(',')}|${moves.join(' ')}`;
-    if (key === this.key && !firstLoad) return;
+    if (key === this.key && !firstLoad) return false;
     this.key = key;
     this.cancelActive();
     this.moves = moves;
@@ -89,6 +89,7 @@ export class TurnController {
     this.position = startAt;
     this.paint();
     this.emit();
+    return startAt === clamped;
   }
 
   /** Advance by `dt` seconds. */

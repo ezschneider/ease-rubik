@@ -1,9 +1,11 @@
 /* Theme tokens: the only place where look-and-feel values live.
    Switch presets with <html data-theme="candy|storybook|bold">. */
+/* Display weight, shadow and cube tint also come from the theme. */
 :root,
 :root[data-theme='candy'] {
   --color-bg: #fff4e0;
   --color-surface: #ffffff;
+  --color-cube-bg: #ffe9b8;
   --color-ink: #2b2140;
   --color-muted: #5a4d73;
   --color-primary: #ffd23f;
@@ -11,38 +13,43 @@
   --color-focus: #1e5bff;
   --outline-width: 3px;
   --radius: 22px;
-  --shadow-offset: 4px;
-  --font-display: 'Baloo 2', 'Fredoka', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
-  --font-body: 'Nunito', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --shadow: 4px 4px 0 var(--color-ink);
+  --display-weight: 600;
+  --font-display: 'Fredoka', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 
 :root[data-theme='storybook'] {
-  --color-bg: #f6ecd6;
-  --color-surface: #fffaf0;
-  --color-ink: #3a2a1a;
-  --color-muted: #5f4a33;
-  --color-primary: #9fd8a6;
-  --color-accent: #f4b183;
+  --color-bg: #eef0e1;
+  --color-surface: #fbfaf2;
+  --color-cube-bg: #dbe8d3;
+  --color-ink: #2c3a37;
+  --color-muted: #4a5a55;
+  --color-primary: #7cc4b8;
+  --color-accent: #f2c9a0;
   --color-focus: #0b57d0;
-  --outline-width: 3px;
-  --radius: 16px;
-  --shadow-offset: 3px;
-  --font-display: 'Fredoka', 'Baloo 2', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
-  --font-body: 'Atkinson Hyperlegible', 'Nunito', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --outline-width: 2px;
+  --radius: 30px;
+  --shadow: 0 4px 10px rgba(44, 58, 55, 0.22);
+  --display-weight: 700;
+  --font-display: 'Baloo 2', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 
 :root[data-theme='bold'] {
-  --color-bg: #d9f0ff;
+  --color-bg: #bfe6ff;
   --color-surface: #ffffff;
+  --color-cube-bg: #fff07a;
   --color-ink: #10152b;
-  --color-muted: #38405f;
-  --color-primary: #ff6f91;
+  --color-muted: #2d3555;
+  --color-primary: #ff5d8f;
   --color-accent: #ffd23f;
   --color-focus: #6a1bff;
-  --outline-width: 4px;
-  --radius: 28px;
-  --shadow-offset: 6px;
-  --font-display: 'Baloo 2', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --outline-width: 5px;
+  --radius: 18px;
+  --shadow: 7px 7px 0 var(--color-ink);
+  --display-weight: 400;
+  --font-display: 'Lilita One', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
   --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 
@@ -73,8 +80,11 @@ ul {
   margin: 0;
 }
 
+h1,
+h2,
 .display {
   font-family: var(--font-display);
+  font-weight: var(--display-weight);
   line-height: 1.1;
 }
 .title {
@@ -164,7 +174,7 @@ ul {
   width: 100%;
   border: var(--outline-width) solid var(--color-ink);
   border-radius: var(--radius);
-  background: var(--color-surface);
+  background: var(--color-cube-bg);
   overflow: hidden;
 }
 /* The canvas fills the box without influencing its height. */
@@ -213,7 +223,7 @@ ul {
   background: var(--color-surface);
   border: var(--outline-width) solid var(--color-ink);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--color-ink);
+  box-shadow: var(--shadow);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -234,6 +244,7 @@ ul {
 }
 .move-now {
   font-family: var(--font-display);
+  font-weight: var(--display-weight);
   font-size: 1.3rem;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -256,7 +267,7 @@ ul {
   background: var(--color-surface);
   border: var(--outline-width) solid var(--color-ink);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--color-ink);
+  box-shadow: var(--shadow);
   cursor: pointer;
   transition: transform 0.1s;
 }
@@ -433,6 +444,27 @@ ul {
   .title {
     font-size: 3.4rem;
   }
+}
+
+/* Setup: compact so cube, controls and "Estou pronto" fit one phone viewport. */
+.setup-screen > .cube-area {
+  flex: 1 1 0;
+  min-height: 170px;
+}
+.hold summary {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 800;
+}
+.hold p {
+  margin: 0 0 6px;
+}
+.icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
 }
 
 /* Wide or landscape screens: cube on the left filling the height, text and controls on the right. */

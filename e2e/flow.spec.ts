@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { QA_DIR, playStepToEnd, waitScrambleDone } from './helpers';
+import { QA_DIR, playStepToEnd, startScramble, waitScrambleDone } from './helpers';
 
 test('full flow: home -> setup -> 8 steps -> finish', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await page.getByTestId('home-start').click();
-  await page.getByTestId('setup-scramble').click();
+  await startScramble(page);
   await waitScrambleDone(page);
   await page.getByTestId('setup-ready').click();
 

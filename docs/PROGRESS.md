@@ -14,3 +14,10 @@
 - Decision: always use `--build` with `docker compose run` (images are not rebuilt automatically).
 - Decision: impeccable skill got Snyk/Socket warnings; we only use its reference guidance, never its live/browser scripts. Duplicate `agent/` dir is gitignored.
 - Next: cube-engine (solver + 500-scramble tests), docs README in parallel.
+
+## Iteration 1 — cube engine (green)
+- 63 tests pass incl. 600 seeded scrambles; every stage invariant verified; sticker/move tables checked against cubing KPuzzle.
+- Decision: solved orientation is U=yellow, D=white, F=green, B=blue, R=orange, L=red (solver needs white cross on D with no whole-cube rotations). Renderers read colors only via getFaceColors.
+- Decision: own synchronous move tables (cubing's 3x3 def is async), verified against cubing.
+- Avg moves/stage: daisy 5.5, white-cross 5.9, white-corners 47.9, second-layer 32, yellow-cross 8.8, yellow-edges 8.7, corners-position 11.9, corners-orient 35.6 (~156 total).
+- Next: scene-3d + ui-pages in parallel against the contract in src/scene/types.ts.

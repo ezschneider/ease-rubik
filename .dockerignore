@@ -1,0 +1,15 @@
+# Keep the build context small and free of host-only artifacts.
+.git
+.github
+.claude
+node_modules
+dist
+coverage
+playwright-report
+test-results
+docs/qa
+*.log
+.env*
+.DS_Store
+Dockerfile
+docker-compose.yml

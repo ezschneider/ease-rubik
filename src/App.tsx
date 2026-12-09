@@ -59,7 +59,7 @@ export default function App() {
   const stage = stages[stageIndex];
 
   return (
-    <>
+    <div className="app">
       <header className="topbar">
         <label className="toggle">
           <input type="checkbox" checked={colorBlind} onChange={(e) => setColorBlind(e.target.checked)} />
@@ -104,6 +104,6 @@ export default function App() {
           <FinishPage colorBlind={colorBlind} reducedMotion={reducedMotion} onRestart={startNew} />
         )}
       </main>
-    </>
+    </div>
   );
 }

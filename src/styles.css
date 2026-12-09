@@ -108,10 +108,25 @@ ul {
   outline-offset: 3px;
 }
 
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.app > main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The toggle lives in normal flow above the screen, so it can never overlap the cube card. */
 .topbar {
+  flex: none;
   display: flex;
   justify-content: flex-end;
-  padding: 8px 16px 0;
+  padding: 0 16px;
 }
 .toggle {
   display: inline-flex;
@@ -119,38 +134,44 @@ ul {
   gap: 10px;
   min-height: 48px;
   font-size: 1rem;
+  line-height: 1.2;
   cursor: pointer;
 }
 .toggle input {
+  flex: none;
   width: 28px;
   height: 28px;
   accent-color: var(--color-ink);
 }
 
+/* Phone / portrait: one flex column filling the viewport.
+   head, cube (takes the flexible height), move card, controls, then secondary stuff. */
 .screen {
+  flex: 1 1 auto;
+  width: 100%;
   max-width: 720px;
   margin: 0 auto;
-  padding: 0 16px 32px;
+  padding: 0 16px 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
 }
 
-/* Cube is the hero: about half of the viewport height, controls underneath. */
 .cube-area {
   position: relative;
-  height: 48vh;
-  height: 48dvh;
-  min-height: 240px;
-  max-height: 520px;
+  flex: 1 1 40dvh;
+  min-height: 220px;
   width: 100%;
   border: var(--outline-width) solid var(--color-ink);
   border-radius: var(--radius);
   background: var(--color-surface);
   overflow: hidden;
 }
+/* The canvas fills the box without influencing its height. */
 .cube-area > canvas,
 .cube-area > div:not(.recenter) {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
@@ -160,10 +181,25 @@ ul {
   bottom: 8px;
 }
 
+.step-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.step-head .h1 {
+  font-size: 1.5rem;
+}
+.step-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .panel {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   align-items: stretch;
   min-width: 0;
 }
@@ -183,6 +219,13 @@ ul {
   flex-direction: column;
   gap: 10px;
 }
+.move-card {
+  padding: 8px 14px;
+  gap: 2px;
+}
+.move-card .h2 {
+  font-size: 1.2rem;
+}
 .card ul {
   padding-left: 1.2em;
   display: flex;
@@ -191,7 +234,7 @@ ul {
 }
 .move-now {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -264,7 +307,33 @@ ul {
 .controls {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+}
+.btn-play {
+  min-height: 64px;
+  font-size: 1.4rem;
+  width: 100%;
+}
+.controls-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+.controls-nav > .btn {
+  min-width: 0;
+  padding: 8px 6px;
+  font-size: 1rem;
+  line-height: 1.15;
+}
+/* Always reserved so "Próximo passo" pops in without moving anything. */
+.next-slot {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.next-slot > .btn {
+  width: 100%;
 }
 .controls-row {
   display: flex;
@@ -363,5 +432,47 @@ ul {
 @media (min-width: 720px) {
   .title {
     font-size: 3.4rem;
+  }
+}
+
+/* Wide or landscape screens: cube on the left filling the height, text and controls on the right. */
+@media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
+  .screen {
+    max-width: 1280px;
+    height: calc(100dvh - 48px);
+    min-height: 480px;
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 24px;
+    row-gap: 10px;
+    padding-bottom: 16px;
+  }
+  .screen > .cube-area {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    min-height: 0;
+    flex: none;
+  }
+  .screen > .step-head {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .screen > .panel {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 8px 8px 0;
+  }
+  .home .panel,
+  .finish .panel {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .step-head .h1 {
+    font-size: 1.9rem;
   }
 }

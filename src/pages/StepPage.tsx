@@ -47,7 +47,16 @@ export function StepPage(props: Props) {
   };
 
   return (
-    <section className="screen">
+    <section className="screen step-screen">
+      <div className="step-head">
+        <div className="step-meta">
+          <p className="hint step-count">{ptBR.step.stepOf(stageIndex + 1, stageCount)}</p>
+          <Dots total={stageCount} current={stageIndex} />
+        </div>
+        <h1 className="display h1" data-testid="step-title">
+          {text.title}
+        </h1>
+      </div>
       <div className="cube-area">
         <CubeCanvas
           baseState={props.baseState}
@@ -66,14 +75,7 @@ export function StepPage(props: Props) {
         </button>
       </div>
       <div className="panel">
-        <p className="hint step-count">{ptBR.step.stepOf(stageIndex + 1, stageCount)}</p>
-        <Dots total={stageCount} current={stageIndex} />
-        <h1 className="display h1" data-testid="step-title">
-          {text.title}
-        </h1>
-        <p>{text.goal}</p>
-
-        <div className="card">
+        <div className="card move-card">
           <p className="move-now" data-testid="move-text">
             {words}
           </p>
@@ -81,13 +83,6 @@ export function StepPage(props: Props) {
           <div className="sr-only" aria-live="polite">
             {words}
           </div>
-          <details className="notation">
-            <summary>{ptBR.step.showNotation}</summary>
-            <p>
-              {ptBR.step.notationLabel} <strong>{current ?? '–'}</strong>
-            </p>
-            <p className="hint">{ptBR.step.legend}</p>
-          </details>
         </div>
 
         <PlaybackControls
@@ -100,13 +95,24 @@ export function StepPage(props: Props) {
           onNext={pb.next}
           onReplay={pb.replay}
           onSpeed={setSpeed}
+          slot={
+            finished && (
+              <button type="button" className="btn btn-primary pop" data-testid="step-next-stage" onClick={props.onNextStage}>
+                {isLast ? ptBR.step.lastStage : ptBR.step.nextStage}
+              </button>
+            )
+          }
         />
 
-        {finished && (
-          <button type="button" className="btn btn-primary pop" data-testid="step-next-stage" onClick={props.onNextStage}>
-            {isLast ? ptBR.step.lastStage : ptBR.step.nextStage}
-          </button>
-        )}
+        <p>{text.goal}</p>
+
+        <details className="notation">
+          <summary>{ptBR.step.showNotation}</summary>
+          <p>
+            {ptBR.step.notationLabel} <strong>{current ?? '–'}</strong>
+          </p>
+          <p className="hint">{ptBR.step.legend}</p>
+        </details>
 
         <button type="button" className="link" aria-expanded={helpOpen} onClick={() => setHelpOpen((o) => !o)}>
           {ptBR.step.notSame}

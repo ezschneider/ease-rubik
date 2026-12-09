@@ -31,7 +31,10 @@ export function SetupPage({ seed, colorBlind, reducedMotion, onReady }: Props) {
   });
 
   return (
-    <section className="screen">
+    <section className="screen step-screen">
+      <div className="step-head">
+        <h1 className="display h1">{ptBR.setup.title}</h1>
+      </div>
       <div className="cube-area">
         <CubeCanvas
           baseState={base}
@@ -47,8 +50,7 @@ export function SetupPage({ seed, colorBlind, reducedMotion, onReady }: Props) {
         />
       </div>
       <div className="panel">
-        <h1 className="display h1">{ptBR.setup.title}</h1>
-        <div className="card">
+        <div className="card move-card">
           <h2 className="display h2">{ptBR.setup.holdTitle}</h2>
           <p>{ptBR.setup.holdBody}</p>
         </div>

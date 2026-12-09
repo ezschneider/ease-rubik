@@ -27,3 +27,9 @@
 - Decision: CubeCanvas defaults its theme to <html data-theme> (integration fix); ?theme=candy|storybook|bold switches presets.
 - Open: nothing verified in a browser yet; touchAction:none on canvas may block page scroll on phones.
 - Next: visual-qa writes e2e + screenshots, reviews.
+
+## Iteration 2 QA (partial, manual review of docs/qa/2)
+- Cube renders in a browser (swiftshader WebGL ok), toon outlines, layer glow, pink arrow all work; Home looks clean at 360 and 1440.
+- a11y e2e passes: fonts >= 18px, touch targets >= 48px, no horizontal scroll at 3 viewports. Reduced-motion e2e passes.
+- BLOCKING: Step screen never shows cube + controls together (page scrolls). Default speed 0.5x is too slow. Delegated to ui-pages (layout rewrite: flex column on phone, 2 columns on wide).
+- Open: full-flow e2e is very slow (first run >300s timeout); the agent's final run was still in progress; screens spec for Finish/step8 not yet re-run.

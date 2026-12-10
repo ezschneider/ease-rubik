@@ -17,7 +17,7 @@ async function audit(page: import('@playwright/test').Page) {
     const lin = (v: number) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
     const lum = (c: number[]) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
     const bgOf = (el: Element | null): number[] => {
-      let layers: number[][] = [];
+      const layers: number[][] = [];
       for (let e = el; e; e = e.parentElement) {
         const c = parse(getComputedStyle(e).backgroundColor);
         if (c[3] > 0) layers.push(c);

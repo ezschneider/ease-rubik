@@ -41,3 +41,8 @@
 - Known minor: bold "1,5x" wraps at 360; yellow cube on yellow tint (candy/bold); next-move arrow not seen in 0.5x capture timing (seen earlier in docs/qa/2); confetti overlaps toggle on Finish 360.
 - CHECKPOINT: waiting for user's visual direction pick (docs/qa/4/variants/compare-*.png).
 - Note: node_modules/ was accidentally created on the host by a npm run (gitignored); user should delete it.
+
+## GitHub Pages
+- Added `.github/workflows/pages.yml` (build with VITE_BASE=/<repo>/, deploy via actions/deploy-pages) and configurable `base` in vite.config.ts.
+- Fixed a lint error in e2e/themes.spec.ts (prefer-const) that would have failed CI.
+- Requires repo Settings -> Pages -> Source: "GitHub Actions".

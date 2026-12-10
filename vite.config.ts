@@ -7,6 +7,8 @@ import react from '@vitejs/plugin-react';
 const usePolling = process.env.CHOKIDAR_USEPOLLING === 'true';
 
 export default defineConfig({
+  // GitHub Pages serves the project under /ease-rubik/; set VITE_BASE at build time.
+  base: process.env.VITE_BASE ?? '/',
   plugins: [react()],
   server: {
     host: true,

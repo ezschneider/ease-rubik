@@ -4,6 +4,7 @@ import { CubeView } from '../components/CubeView.tsx';
 import { useScreenFocus } from '../components/useScreenFocus.ts';
 import { ptBR } from '../i18n/pt-BR.ts';
 import { Confetti } from '../components/Confetti.tsx';
+import { Trophy } from '../components/Trophy.tsx';
 
 interface Props {
   reducedMotion: boolean;
@@ -32,7 +33,8 @@ export function FinishPage({ reducedMotion, onRestart }: Props) {
         />
       </div>
       <div className="panel">
-        <h1 className="display title" ref={headingRef} tabIndex={-1}>{ptBR.finish.title}</h1>
+        <Trophy />
+        <h1 className="display title finish-title" ref={headingRef} tabIndex={-1}>{ptBR.finish.title}</h1>
         <p className="lead">{ptBR.finish.body}</p>
         <button type="button" className="btn btn-primary" data-testid="finish-restart" onClick={onRestart}>
           {ptBR.finish.restart}

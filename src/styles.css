@@ -497,3 +497,48 @@ details[open] > summary::after {
     font-size: 1.9rem;
   }
 }
+
+/* Finish: a real celebration, distinct from Home. */
+.trophy {
+  width: 96px;
+  height: auto;
+  flex: none;
+}
+.finish-title {
+  font-size: clamp(2rem, 10.5vw, 3.6rem);
+  text-wrap: balance;
+  text-shadow: 3px 3px 0 var(--color-primary);
+}
+.finish .lead {
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .finish .trophy {
+    animation: hop 0.7s ease-out 3;
+  }
+  .spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle 1s ease-in-out 4;
+  }
+  .spark-2 {
+    animation-delay: 0.4s;
+  }
+  @keyframes hop {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-14px) rotate(-4deg);
+    }
+    70% {
+      transform: translateY(0) rotate(3deg);
+    }
+  }
+  @keyframes twinkle {
+    50% {
+      transform: scale(1.35) rotate(15deg);
+    }
+  }
+}

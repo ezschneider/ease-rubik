@@ -61,7 +61,7 @@ export const ptBR = {
   },
   finish: {
     title: 'Você conseguiu!',
-    body: 'Seu cubo está resolvido. Que orgulho! Quer tentar de novo com outro embaralhado?',
+    body: 'Seu cubo está resolvido. Parabéns, que orgulho! Quer tentar outra vez?',
     restart: 'Resolver de novo',
   },
   moves: {

@@ -8,7 +8,7 @@ import { ptBR } from '../i18n/pt-BR.ts';
 export function useScreenFocus(title: string, focus = true) {
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    document.title = ptBR.docTitle(title);
+    document.title = title === ptBR.appName ? title : ptBR.docTitle(title);
     if (focus) ref.current?.focus();
   }, [title, focus]);
   return ref;

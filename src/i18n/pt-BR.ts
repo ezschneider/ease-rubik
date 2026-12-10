@@ -19,7 +19,7 @@ export const ptBR = {
     scramble: 'Embaralhar',
     ready: 'Estou pronto',
     doneHint: 'Igual ao da tela? Então vamos!',
-    mismatchHint: 'Se o seu cubo ficou diferente, use "Giro anterior" e copie de novo com calma.',
+    mismatchHint: 'Se o seu cubo ficou diferente, use "Anterior" e copie de novo com calma.',
   },
   step: {
     stepOf: (n: number, total: number) => `Passo ${n} de ${total}`,
@@ -51,10 +51,10 @@ export const ptBR = {
     play: 'Tocar',
     pause: 'Pausar',
     resume: 'Continuar',
-    again: 'Ver de novo',
+    again: 'Repetir',
     replay: 'Repetir',
-    prev: 'Giro anterior',
-    next: 'Próximo giro',
+    prev: 'Anterior',
+    next: 'Próximo',
     speed: 'Velocidade',
     speedOption: (s: number) => `${String(s).replace('.', ',')}x`,
     group: 'Controles do giro',
@@ -96,19 +96,19 @@ export const ptBR = {
   stages: {
     daisy: {
       title: 'A margarida',
-      goal: 'Vamos colocar as quatro peças brancas de borda em volta do centro amarelo, como pétalas de uma flor.',
+      goal: 'Ponha as peças brancas em volta do centro amarelo, como pétalas.',
     },
     'white-cross': {
       title: 'A cruz branca',
-      goal: 'Combine cada pétala com a cor do centro ao lado e leve para baixo, formando uma cruz branca.',
+      goal: 'Combine cada pétala com a cor do lado e desça para formar a cruz.',
     },
     'white-corners': {
       title: 'Cantos brancos',
-      goal: 'Coloque os quatro cantos brancos no lugar para completar a camada branca de baixo.',
+      goal: 'Encaixe os quatro cantos brancos para completar a parte de baixo.',
     },
     'second-layer': {
       title: 'Camada do meio',
-      goal: 'Encaixe as quatro peças da camada do meio, entre a camada branca e a amarela.',
+      goal: 'Encaixe as quatro peças do meio, entre a parte branca e a amarela.',
     },
     'yellow-cross': {
       title: 'A cruz amarela',
@@ -116,15 +116,15 @@ export const ptBR = {
     },
     'yellow-edges': {
       title: 'Bordas amarelas',
-      goal: 'Ajeite as bordas de cima para que as cores combinem com os centros das laterais.',
+      goal: 'Ajeite as peças de cima para as cores combinarem com os lados.',
     },
     'yellow-corners-position': {
       title: 'Cantos amarelos no lugar',
-      goal: 'Leve os quatro cantos amarelos para as posições certas, mesmo que ainda estejam girados.',
+      goal: 'Leve os cantos amarelos aos lugares certos, mesmo girados.',
     },
     'yellow-corners-orient': {
       title: 'Últimos giros',
-      goal: 'Vire cada canto amarelo até a face de cima ficar toda amarela. Quase lá!',
+      goal: 'Vire cada canto amarelo até o topo ficar todo amarelo. Quase lá!',
     },
   } satisfies Record<StageId, { title: string; goal: string }>,
 };

@@ -58,6 +58,7 @@ export function StepPage(props: Props) {
         <h1 className="display h1" data-testid="step-title" ref={headingRef} tabIndex={-1}>
           {text.title}
         </h1>
+        <p className="goal">{text.goal}</p>
       </div>
       <div className="cube-area">
         <CubeView
@@ -98,14 +99,12 @@ export function StepPage(props: Props) {
           onSpeed={setSpeed}
           slot={
             finished && (
-              <button type="button" className="btn btn-primary pop" data-testid="step-next-stage" onClick={props.onNextStage}>
+              <button type="button" className="btn btn-primary pop btn-slot" data-testid="step-next-stage" onClick={props.onNextStage}>
                 {isLast ? ptBR.step.lastStage : ptBR.step.nextStage}
               </button>
             )
           }
         />
-
-        <p>{text.goal}</p>
 
         <details className="notation">
           <summary>{ptBR.step.showNotation}</summary>

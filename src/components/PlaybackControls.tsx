@@ -14,7 +14,7 @@ interface Props {
   onNext: () => void;
   onReplay: () => void;
   onSpeed: (s: Speed) => void;
-  /** Reserved area between the main buttons and the speed picker (e.g. the next-stage button). */
+  /** Shown only when the stage has ended: the single primary action (next step, finish, ready). */
   slot?: ReactNode;
   /** Hides the speed picker (used where space is tight). */
   hideSpeed?: boolean;
@@ -39,24 +39,32 @@ function PauseIcon() {
 
 export function PlaybackControls(p: Props) {
   const c = ptBR.controls;
-  const playLabel = p.playing ? c.pause : p.position === 0 ? c.play : p.position >= p.total ? c.again : c.resume;
+  const stageEnded = Boolean(p.slot);
+  const playLabel = p.playing ? c.pause : stageEnded ? c.again : p.position === 0 ? c.play : c.resume;
   return (
-    <div className="controls" role="group" aria-label={c.group}>
-      <button type="button" className="btn btn-accent btn-play" data-testid="control-play" onClick={p.onToggle} disabled={p.total === 0}>
-        {p.playing ? <PauseIcon /> : <PlayIcon />} {playLabel}
+    <div className={`controls${stageEnded ? ' controls-done' : ''}`} role="group" aria-label={c.group}>
+      {/* When the stage ends the slot becomes the single primary and Play moves to a quiet secondary cell. */}
+      {stageEnded && <div className="primary-slot">{p.slot}</div>}
+      <button
+        type="button"
+        className={`btn btn-play${stageEnded ? '' : ' btn-accent'}`}
+        data-testid="control-play"
+        onClick={p.onToggle}
+        disabled={p.total === 0}
+      >
+        {stageEnded ? <span aria-hidden="true">↺</span> : p.playing ? <PauseIcon /> : <PlayIcon />} {playLabel}
       </button>
-      <div className="controls-nav">
-        <button type="button" className="btn" data-testid="control-prev" onClick={p.onPrev} disabled={p.position === 0}>
-          <span aria-hidden="true">◀</span> {c.prev}
-        </button>
-        <button type="button" className="btn" data-testid="control-next" onClick={p.onNext} disabled={p.position >= p.total}>
-          {c.next} <span aria-hidden="true">▶</span>
-        </button>
-        <button type="button" className="btn" data-testid="control-replay" onClick={p.onReplay} disabled={p.total === 0}>
+      <button type="button" className="btn btn-nav btn-prev" data-testid="control-prev" onClick={p.onPrev} disabled={p.position === 0}>
+        <span aria-hidden="true">◀</span> {c.prev}
+      </button>
+      <button type="button" className="btn btn-nav btn-next" data-testid="control-next" onClick={p.onNext} disabled={p.position >= p.total}>
+        {c.next} <span aria-hidden="true">▶</span>
+      </button>
+      {!stageEnded && (
+        <button type="button" className="btn btn-nav" data-testid="control-replay" onClick={p.onReplay} disabled={p.total === 0}>
           <span aria-hidden="true">↺</span> {c.replay}
         </button>
-      </div>
-      {p.slot !== undefined && <div className="next-slot">{p.slot}</div>}
+      )}
       {!p.hideSpeed && (
         <div className="speed" role="group" aria-label={c.speed}>
           <span className="speed-label">{c.speed}</span>

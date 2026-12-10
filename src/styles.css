@@ -109,7 +109,7 @@ h2,
 
 .cube-area {
   position: relative;
-  flex: 1 1 40dvh;
+  flex: 1 1 0;
   min-height: 220px;
   width: 100%;
   border: var(--outline-width) solid var(--color-ink);
@@ -282,36 +282,49 @@ details[open] > summary::after {
   cursor: pointer;
 }
 
+/* Controls grid: Play (primary) on top, three nav buttons below, speed last.
+   When the stage ends the slot takes the top row and Play moves into the third nav cell. */
 .controls {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 .btn-play {
+  grid-column: 1 / -1;
   min-height: 64px;
   font-size: 1.4rem;
   width: 100%;
 }
-.controls-nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 10px;
-}
-.controls-nav > .btn {
+.btn-nav,
+.controls-done .btn-play {
   min-width: 0;
-  padding: 8px 6px;
+  min-height: 48px;
+  padding: 6px 4px;
   font-size: 1rem;
   line-height: 1.15;
+  white-space: nowrap;
 }
-/* Always reserved so "Próximo passo" pops in without moving anything. */
-.next-slot {
-  min-height: 64px;
+.primary-slot {
+  grid-column: 1 / -1;
+  grid-row: 1;
   display: flex;
-  align-items: center;
-  justify-content: center;
 }
-.next-slot > .btn {
+.primary-slot > .btn {
   width: 100%;
+  max-width: none;
+}
+.controls-done .btn-prev {
+  grid-column: 1;
+  grid-row: 2;
+}
+.controls-done .btn-next {
+  grid-column: 2;
+  grid-row: 2;
+}
+.controls-done .btn-play {
+  grid-column: 3;
+  grid-row: 2;
+  width: auto;
 }
 .controls-row {
   display: flex;
@@ -322,6 +335,7 @@ details[open] > summary::after {
   flex: 1 1 140px;
 }
 .speed {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
@@ -332,6 +346,10 @@ details[open] > summary::after {
 }
 .speed-label {
   font-weight: 700;
+}
+.goal {
+  font-size: 1rem;
+  line-height: 1.35;
 }
 
 .step-count {

@@ -68,6 +68,10 @@ describe('flow', () => {
     fireEvent.keyDown(window, { key: ' ' });
     await waitFor(() => expect(screen.getByTestId('step-next-stage')).toBeTruthy(), { timeout: 4000 });
     await act(async () => {});
+    // Stage ended: Play is demoted to a secondary "Repetir", the next-step button is the primary.
+    expect(screen.getByTestId('control-play').className).not.toContain('btn-accent');
+    expect(screen.getByTestId('control-play').textContent).toContain('Repetir');
+    expect(screen.getByTestId('step-next-stage').className).toContain('btn-primary');
     fireEvent.keyDown(window, { key: 'Enter' });
     expect(screen.getByTestId('step-title').textContent).toBe('A cruz branca');
   });

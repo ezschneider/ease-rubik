@@ -86,17 +86,17 @@ export function SetupPage({ seed,reducedMotion, initialSpeed, onReady }: Props) 
               onReplay={pb.replay}
               onSpeed={pb.setSpeed}
               hideSpeed={done}
+              slot={
+                done && (
+                  <button type="button" className="btn btn-primary pop btn-slot" data-testid="setup-ready" onClick={onReady}>
+                    {ptBR.setup.ready}
+                  </button>
+                )
+              }
             />
           </>
         )}
-        {done && (
-          <>
-            <p>{ptBR.setup.doneHint}</p>
-            <button type="button" className="btn btn-primary pop" data-testid="setup-ready" onClick={onReady}>
-              {ptBR.setup.ready}
-            </button>
-          </>
-        )}
+        {done && <p className="goal">{ptBR.setup.doneHint}</p>}
       </div>
     </section>
   );

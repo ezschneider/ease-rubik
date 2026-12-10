@@ -13,6 +13,7 @@ for (const vp of VIEWPORTS) {
 
     await page.getByTestId('home-start').click();
     await waitSceneReady(page);
+    await page.waitForTimeout(2000); // let the cube meshes render before the shot
     await shot('setup');
     await startScramble(page);
     await waitScrambleDone(page);
@@ -24,23 +25,19 @@ for (const vp of VIEWPORTS) {
     await page.goto('/');
     await page.getByTestId('home-resume').click();
     await waitSceneReady(page);
+    await page.waitForTimeout(2000); // let the cube meshes render before the shot
     await shot('step1-start');
     await page.getByTestId('speed-0.5').click();
     await page.getByTestId('control-play').click();
     await page.waitForTimeout(500);
     await shot('step1-mid-move');
 
-    if (vp.name === '360x740') {
-      await page.getByRole('checkbox').check();
-      await page.waitForTimeout(800);
-      await shot('step1-colorblind');
-      await page.getByRole('checkbox').uncheck();
-    }
 
     await seedSession(page, 4);
     await page.goto('/');
     await page.getByTestId('home-resume').click();
     await waitSceneReady(page);
+    await page.waitForTimeout(2000); // let the cube meshes render before the shot
     await shot('step5-start');
     await page.getByRole('button', { name: /não ficou igual/i }).click();
     await shot('step5-help');
@@ -49,6 +46,7 @@ for (const vp of VIEWPORTS) {
     await page.goto('/');
     await page.getByTestId('home-resume').click();
     await waitSceneReady(page);
+    await page.waitForTimeout(2000); // let the cube meshes render before the shot
     await page.getByTestId('speed-1.5').click();
     await page.getByTestId('control-play').click();
     await page.getByTestId('step-next-stage').waitFor({ timeout: 150_000 });

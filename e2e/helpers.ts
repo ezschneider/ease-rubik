@@ -7,7 +7,7 @@ export const VIEWPORTS = [
 ] as const;
 
 export const SESSION_KEY = 'ease-rubik:session';
-export const QA_DIR = 'docs/qa/4';
+export const QA_DIR = 'docs/qa/5';
 
 export async function seedSession(page: Page, stageIndex: number, seed = 12345): Promise<void> {
   await page.addInitScript(
@@ -22,7 +22,9 @@ export async function waitScrambleDone(page: Page): Promise<void> {
 
 /** Plays the current step to its end, then returns the next-stage button click promise. */
 export async function playStepToEnd(page: Page, timeout = 150_000): Promise<void> {
-  await page.getByTestId('control-play').click();
+  // Some random scrambles leave a stage with zero moves: Play is disabled and "next stage" is already shown.
+  const play = page.getByTestId('control-play');
+  if (await play.isEnabled()) await play.click();
   await page.getByTestId('step-next-stage').waitFor({ timeout });
 }
 

@@ -18,7 +18,6 @@ export interface CubeCanvasProps {
   position: number;
   speed: Speed;
   reducedMotion: boolean;
-  colorBlind: boolean;
   mood: CubeMood;
   /** Highlight the layer and show the curved arrow for the next move (position < moves.length). */
   showNextMove: boolean;

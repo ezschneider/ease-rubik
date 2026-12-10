@@ -14,7 +14,6 @@ interface Props {
   stageCount: number;
   baseState: CubeState;
   initialSpeed: Speed;
-  colorBlind: boolean;
   reducedMotion: boolean;
   onSpeedChange: (s: Speed) => void;
   onNextStage: () => void;
@@ -64,7 +63,6 @@ export function StepPage(props: Props) {
           position={position}
           speed={speed}
           reducedMotion={props.reducedMotion}
-          colorBlind={props.colorBlind}
           mood="idle"
           showNextMove={position < total}
           resetCameraSignal={cameraSignal}

@@ -1,8 +1,5 @@
-/* Theme tokens: the only place where look-and-feel values live.
-   Switch presets with <html data-theme="candy|storybook|bold">. */
-/* Display weight, shadow and cube tint also come from the theme. */
-:root,
-:root[data-theme='candy'] {
+/* Design tokens: the only place where look-and-feel values live. */
+:root {
   --color-bg: #fff4e0;
   --color-surface: #ffffff;
   --color-cube-bg: #ffe9b8;
@@ -16,40 +13,6 @@
   --shadow: 4px 4px 0 var(--color-ink);
   --display-weight: 600;
   --font-display: 'Fredoka', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
-  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-}
-
-:root[data-theme='storybook'] {
-  --color-bg: #eef0e1;
-  --color-surface: #fbfaf2;
-  --color-cube-bg: #dbe8d3;
-  --color-ink: #2c3a37;
-  --color-muted: #4a5a55;
-  --color-primary: #7cc4b8;
-  --color-accent: #f2c9a0;
-  --color-focus: #0b57d0;
-  --outline-width: 2px;
-  --radius: 30px;
-  --shadow: 0 4px 10px rgba(44, 58, 55, 0.22);
-  --display-weight: 700;
-  --font-display: 'Baloo 2', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
-  --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-}
-
-:root[data-theme='bold'] {
-  --color-bg: #bfe6ff;
-  --color-surface: #ffffff;
-  --color-cube-bg: #fff07a;
-  --color-ink: #10152b;
-  --color-muted: #2d3555;
-  --color-primary: #ff5d8f;
-  --color-accent: #ffd23f;
-  --color-focus: #6a1bff;
-  --outline-width: 5px;
-  --radius: 18px;
-  --shadow: 7px 7px 0 var(--color-ink);
-  --display-weight: 400;
-  --font-display: 'Lilita One', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
   --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 
@@ -131,29 +94,6 @@ h2,
   flex-direction: column;
 }
 
-/* The toggle lives in normal flow above the screen, so it can never overlap the cube card. */
-.topbar {
-  flex: none;
-  display: flex;
-  justify-content: flex-end;
-  padding: 0 16px;
-}
-.toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  font-size: 1rem;
-  line-height: 1.2;
-  cursor: pointer;
-}
-.toggle input {
-  flex: none;
-  width: 28px;
-  height: 28px;
-  accent-color: var(--color-ink);
-}
-
 /* Phone / portrait: one flex column filling the viewport.
    head, cube (takes the flexible height), move card, controls, then secondary stuff. */
 .screen {
@@ -161,7 +101,7 @@ h2,
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
-  padding: 0 16px 16px;
+  padding: 12px 16px 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -357,8 +297,11 @@ h2,
 .speed {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+.speed .btn-small {
+  padding: 6px 10px;
 }
 .speed-label {
   font-weight: 700;
@@ -429,7 +372,7 @@ h2,
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 10;
+  z-index: -1; /* behind all content, never over buttons or text */
 }
 .confetti-piece {
   position: absolute;
@@ -471,7 +414,7 @@ h2,
 @media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
   .screen {
     max-width: 1280px;
-    height: calc(100dvh - 48px);
+    height: 100dvh;
     min-height: 480px;
     flex: none;
     display: grid;

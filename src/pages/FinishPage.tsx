@@ -5,14 +5,13 @@ import { ptBR } from '../i18n/pt-BR.ts';
 import { Confetti } from '../components/Confetti.tsx';
 
 interface Props {
-  colorBlind: boolean;
   reducedMotion: boolean;
   onRestart: () => void;
 }
 
 const noop = () => {};
 
-export function FinishPage({ colorBlind, reducedMotion, onRestart }: Props) {
+export function FinishPage({ reducedMotion, onRestart }: Props) {
   const base = useMemo(() => createSolved(), []);
   return (
     <section className="screen finish">
@@ -24,7 +23,6 @@ export function FinishPage({ colorBlind, reducedMotion, onRestart }: Props) {
           position={0}
           speed={1}
           reducedMotion={reducedMotion}
-          colorBlind={colorBlind}
           mood="celebrate"
           showNextMove={false}
           resetCameraSignal={0}

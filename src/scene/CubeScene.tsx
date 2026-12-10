@@ -8,10 +8,10 @@ import { Cubie } from './Cubie';
 import { TurnController, type ControllerStatus } from './controller';
 import { CUBIE_POSITIONS, inLayer, turnSpec } from './mapping';
 import { NextMoveArrow } from './NextMoveArrow';
-import { PALETTES, type SceneTheme } from './palette';
+import { PALETTE as palette } from './palette';
 import type { CubeCanvasProps } from './types';
 
-export type CubeSceneProps = Omit<CubeCanvasProps, 'resetCameraSignal'> & { theme: SceneTheme };
+export type CubeSceneProps = Omit<CubeCanvasProps, 'resetCameraSignal'>;
 
 const TWO_PI = Math.PI * 2;
 
@@ -21,13 +21,10 @@ export function CubeScene({
   position,
   speed,
   reducedMotion,
-  colorBlind,
   mood,
   showNextMove,
   onPositionReached,
-  theme,
 }: CubeSceneProps) {
-  const palette = PALETTES[theme];
   const [controller] = useState(() => new TurnController());
   const [status, setStatus] = useState<ControllerStatus>({ position: 0, animating: false });
   const rigRef = useRef<Group>(null);
@@ -38,9 +35,9 @@ export function CubeScene({
   const gradientMap = useMemo(() => createGradientMap(), []);
   const tileGeometry = useMemo(() => createTileGeometry(), []);
   const glowGeometry = useMemo(() => new RoundedBoxGeometry(1, 1, 1, 3, 0.12), []);
-  const bodyMaterial = useMemo(() => new MeshToonMaterial({ color: palette.body, gradientMap }), [palette.body, gradientMap]);
-  const glowMaterial = useMemo(() => new MeshBasicMaterial({ color: palette.glow, side: BackSide }), [palette.glow]);
-  const stickers = useMemo(() => createStickerMaterials(palette, colorBlind, gradientMap), [palette, colorBlind, gradientMap]);
+  const bodyMaterial = useMemo(() => new MeshToonMaterial({ color: palette.body, gradientMap }), [gradientMap]);
+  const glowMaterial = useMemo(() => new MeshBasicMaterial({ color: palette.glow, side: BackSide }), []);
+  const stickers = useMemo(() => createStickerMaterials(palette, gradientMap), [gradientMap]);
 
   useEffect(() => () => gradientMap.dispose(), [gradientMap]);
   useEffect(() => () => tileGeometry.dispose(), [tileGeometry]);

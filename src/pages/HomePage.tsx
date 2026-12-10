@@ -5,7 +5,6 @@ import { ptBR } from '../i18n/pt-BR.ts';
 
 interface Props {
   hasSaved: boolean;
-  colorBlind: boolean;
   reducedMotion: boolean;
   onStart: () => void;
   onResume: () => void;
@@ -13,7 +12,7 @@ interface Props {
 
 const noop = () => {};
 
-export function HomePage({ hasSaved, colorBlind, reducedMotion, onStart, onResume }: Props) {
+export function HomePage({ hasSaved,reducedMotion, onStart, onResume }: Props) {
   const base = useMemo(() => createSolved(), []);
   return (
     <section className="screen home">
@@ -24,7 +23,6 @@ export function HomePage({ hasSaved, colorBlind, reducedMotion, onStart, onResum
           position={0}
           speed={1}
           reducedMotion={reducedMotion}
-          colorBlind={colorBlind}
           mood="spin"
           showNextMove={false}
           resetCameraSignal={0}

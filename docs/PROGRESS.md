@@ -46,3 +46,10 @@
 - Added `.github/workflows/pages.yml` (build with VITE_BASE=/<repo>/, deploy via actions/deploy-pages) and configurable `base` in vite.config.ts.
 - Fixed a lint error in e2e/themes.spec.ts (prefer-const) that would have failed CI.
 - Requires repo Settings -> Pages -> Source: "GitHub Actions".
+
+## Iteration 5 — candy only, color-blind toggle removed (user decision)
+- Removed storybook/bold themes, ?theme= switching, unused fonts, and the "Mostrar símbolos nas cores" toggle plus scene symbol code. Cube yellow slightly deeper, outline thicker for separation from the tint.
+- Confetti kept behind content; speed buttons no longer wrap at 360.
+- e2e cleaned (themes/compare specs removed); all specs pass; screenshots in docs/qa/5.
+- Known minor: speed row sits at the fold at 360x740 (cube, move text, play and prev/next all fit); gap above speed row at 768x1024; confetti not captured in headless shots.
+- Note: removing the color-blind toggle drops an accessibility item from the original brief by the user's explicit request.

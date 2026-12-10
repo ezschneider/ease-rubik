@@ -12,13 +12,7 @@ import {
   homePosition,
 } from './camera';
 import { CubeScene } from './CubeScene';
-import { DEFAULT_THEME, PALETTES, type SceneTheme } from './palette';
 import type { CubeCanvasProps } from './types';
-
-export interface CubeCanvasThemeProps {
-  /** Visual preset (palette + outline thickness). Defaults to 'candy'. */
-  theme?: SceneTheme;
-}
 
 /** Fixed 3/4 camera with limited orbit; re-centers smoothly when `resetSignal` changes. */
 function CameraRig({ resetSignal }: { resetSignal: number }) {
@@ -77,7 +71,7 @@ function CameraRig({ resetSignal }: { resetSignal: number }) {
 }
 
 /** The real 3D cube. Fills its parent; transparent background. */
-export function CubeCanvas({ resetCameraSignal, theme = documentTheme(), ...scene }: CubeCanvasProps & CubeCanvasThemeProps) {
+export function CubeCanvas({ resetCameraSignal, ...scene }: CubeCanvasProps) {
   return (
     <Canvas
       dpr={[1, 2]}
@@ -89,15 +83,7 @@ export function CubeCanvas({ resetCameraSignal, theme = documentTheme(), ...scen
       <CameraRig resetSignal={resetCameraSignal} />
       <ambientLight intensity={1.55} />
       <directionalLight position={[4, 7, 6]} intensity={1.6} />
-      <CubeScene {...scene} theme={theme} />
+      <CubeScene {...scene} />
     </Canvas>
   );
-}
-
-
-/** Page-level theme (set on <html data-theme>) used when no `theme` prop is given. */
-function documentTheme(): SceneTheme {
-  if (typeof document === 'undefined') return DEFAULT_THEME;
-  const value = document.documentElement.dataset.theme;
-  return value && value in PALETTES ? (value as SceneTheme) : DEFAULT_THEME;
 }

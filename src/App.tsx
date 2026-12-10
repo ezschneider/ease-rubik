@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { applyMoves, createSolved, seededScramble, solveByStages } from './cube';
 import type { Speed } from './scene';
-import { ptBR } from './i18n/pt-BR.ts';
 import { clearSession, loadSession, saveSession } from './components/storage.ts';
 import { useReducedMotion } from './components/useReducedMotion.ts';
 import { HomePage } from './pages/HomePage.tsx';
@@ -18,7 +17,6 @@ export default function App() {
   const [seed, setSeed] = useState(newSeed);
   const [stageIndex, setStageIndex] = useState(0);
   const [speed, setSpeed] = useState<Speed>(1);
-  const [colorBlind, setColorBlind] = useState(false);
   const [saved, setSaved] = useState(loadSession);
   const reducedMotion = useReducedMotion();
 
@@ -60,17 +58,10 @@ export default function App() {
 
   return (
     <div className="app">
-      <header className="topbar">
-        <label className="toggle">
-          <input type="checkbox" checked={colorBlind} onChange={(e) => setColorBlind(e.target.checked)} />
-          <span>{ptBR.access.colorBlind}</span>
-        </label>
-      </header>
       <main>
         {screen === 'home' && (
           <HomePage
             hasSaved={saved !== null}
-            colorBlind={colorBlind}
             reducedMotion={reducedMotion}
             onStart={startNew}
             onResume={resume}
@@ -80,7 +71,6 @@ export default function App() {
           <SetupPage
             key={seed}
             seed={seed}
-            colorBlind={colorBlind}
             reducedMotion={reducedMotion}
             initialSpeed={speed}
             onReady={() => goToStage(0)}
@@ -94,7 +84,6 @@ export default function App() {
             stageCount={stages.length}
             baseState={stageBase}
             initialSpeed={speed}
-            colorBlind={colorBlind}
             reducedMotion={reducedMotion}
             onSpeedChange={setSpeed}
             onNextStage={() => (stageIndex + 1 >= stages.length ? finish() : goToStage(stageIndex + 1))}
@@ -102,7 +91,7 @@ export default function App() {
           />
         )}
         {screen === 'finish' && (
-          <FinishPage colorBlind={colorBlind} reducedMotion={reducedMotion} onRestart={startNew} />
+          <FinishPage reducedMotion={reducedMotion} onRestart={startNew} />
         )}
       </main>
     </div>

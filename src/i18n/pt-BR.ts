@@ -57,9 +57,6 @@ export const ptBR = {
     speedOption: (s: number) => `${String(s).replace('.', ',')}x`,
     group: 'Controles do giro',
   },
-  access: {
-    colorBlind: 'Mostrar símbolos nas cores',
-  },
   finish: {
     title: 'Você conseguiu!',
     body: 'Seu cubo está resolvido. Que orgulho! Quer tentar de novo com outro embaralhado?',

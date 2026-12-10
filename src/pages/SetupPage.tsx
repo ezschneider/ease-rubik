@@ -9,13 +9,12 @@ import { useShortcuts } from '../components/useShortcuts.ts';
 
 interface Props {
   seed: number;
-  colorBlind: boolean;
   reducedMotion: boolean;
   initialSpeed: Speed;
   onReady: () => void;
 }
 
-export function SetupPage({ seed, colorBlind, reducedMotion, initialSpeed, onReady }: Props) {
+export function SetupPage({ seed,reducedMotion, initialSpeed, onReady }: Props) {
   const scramble = useMemo(() => seededScramble(seed), [seed]);
   const base = useMemo(() => createSolved(), []);
   const pb = usePlayback(scramble.length, 0, initialSpeed);
@@ -43,7 +42,6 @@ export function SetupPage({ seed, colorBlind, reducedMotion, initialSpeed, onRea
           position={position}
           speed={speed}
           reducedMotion={reducedMotion}
-          colorBlind={colorBlind}
           mood="idle"
           showNextMove={false}
           resetCameraSignal={0}

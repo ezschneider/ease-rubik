@@ -7,7 +7,7 @@ export const VIEWPORTS = [
 ] as const;
 
 export const SESSION_KEY = 'ease-rubik:session';
-export const QA_DIR = 'docs/qa/5';
+export const QA_DIR = 'docs/qa/7';
 
 export async function seedSession(page: Page, stageIndex: number, seed = 12345): Promise<void> {
   await page.addInitScript(

@@ -53,3 +53,8 @@
 - e2e cleaned (themes/compare specs removed); all specs pass; screenshots in docs/qa/5.
 - Known minor: speed row sits at the fold at 360x740 (cube, move text, play and prev/next all fit); gap above speed row at 768x1024; confetti not captured in headless shots.
 - Note: removing the color-blind toggle drops an accessibility item from the original brief by the user's explicit request.
+
+## Iteration 6 — impeccable audit + critique, fixes (LOCAL commits, not pushed)
+- Audit: 17/20, no P0/P1 (docs/qa/6/audit.md). Critique: 6.5/10, 3 high items (docs/qa/6/critique.md). Both done manually from the skill's reference files (the skill is not registered in this session; detector/scripts not run).
+- 5 fix commits (a11y, step layout + single primary action, finish celebration, wide layouts, pt-BR copy). e2e extended; all specs pass (docs/qa/7/REPORT.md).
+- Open minor: "Meu cubo não ficou igual" half-cut at 360x740; help panel opens below the fold with no scroll-into-view; "Anterior" label tight; trophy small, confetti not seen in captures; Home/Finish sparse at 1440x900; scene items (slice halo, white stickers vs cream, step-5 arrow crop, lazy-load three.js).

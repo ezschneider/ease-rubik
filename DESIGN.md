@@ -6,29 +6,27 @@ Complete beginners of any age (young children to seniors), mostly on phones (360
 ## Tone
 Playful, warm, encouraging, zero jargon. Short sentences. Never blame the user.
 
-## Aesthetic: simple cartoon
+## Aesthetic: simple cartoon ("candy", the only theme)
 Friendly children's-book / casual mobile game.
-- Thick dark outlines (~3–4px UI, thick `Outlines` in 3D), rounded shapes.
+- Thick dark outlines (3px UI, thick `Outlines` in 3D), rounded shapes, hard offset shadows.
 - Flat 2–3 tone shading (3-step toon gradient on the cube).
-- Saturated but soft colors; lots of whitespace; the cube is the hero.
-- No clutter, no generic SaaS look (no thin gray cards, no gradients-on-everything).
+- Warm cream background, sunny-yellow primary, pink accent; saturated but soft cube colors.
+- Lots of whitespace; the cube is the hero. No clutter, no generic SaaS look.
+- Tokens live in `:root` of `src/styles.css`; cube palette in `src/scene/palette.ts`.
 
 ## Typography
-- Display (titles): one rounded display font (candidate: Baloo 2 / Fredoka).
-- Body: one highly legible font (candidate: Nunito / Atkinson Hyperlegible), >= 18px.
+- Display (titles): Fredoka 600. Body: Nunito (400/700/800), always >= 18px. Self-hosted via `@fontsource`.
 
 ## Layout rules
-- Cube fully visible and centered at all viewports; controls below it on phones.
+- Cube fully visible and centered at all viewports. At 360x740 the cube, move text and the main controls fit the first viewport without scrolling.
 - Touch targets >= 48px; visible focus ring; WCAG AA contrast.
-- Primary action ("Próximo passo", "Começar") is one big button, only one per screen.
+- One primary action per screen. Mid-stage it is Play; at the end of a stage "Próximo passo" (or "Estou pronto"/"Terminar") becomes the single yellow primary and replay is demoted.
+- Wide screens: two columns (cube left, text/controls right), content centered, max width 1200px.
 
 ## Motion
-- Turns: quarter-turn with subtle squash-and-stretch easing; gentle idle bounce when paused.
+- Turns: quarter-turn with subtle squash-and-stretch; gentle idle bounce when paused; finite confetti on Finish.
 - `prefers-reduced-motion`: no bounce/confetti/idle motion, slower turns.
 
 ## Accessibility
-- Color-blind toggle adds a symbol to every sticker color.
-- Keyboard: Space play/pause, ←/→ prev/next move, Enter next step. aria-live announces the move.
-
-## Status
-Palette, outline weight and fonts are finalized at the visual-direction checkpoint (user picks from 2–3 variants).
+- Keyboard: Space play/pause, ←/→ prev/next move, Enter next step. `aria-live` announces the current move. Focus moves to the new screen's heading on navigation; the canvas has a pt-BR accessible name.
+- Decision (user): no color-blind symbol toggle and no alternate themes.

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { createSolved } from '../cube';
-import { CubeCanvas } from '../scene';
+import { CubeView } from '../components/CubeView.tsx';
+import { useScreenFocus } from '../components/useScreenFocus.ts';
 import { ptBR } from '../i18n/pt-BR.ts';
 import { Confetti } from '../components/Confetti.tsx';
 
@@ -13,11 +14,12 @@ const noop = () => {};
 
 export function FinishPage({ reducedMotion, onRestart }: Props) {
   const base = useMemo(() => createSolved(), []);
+  const headingRef = useScreenFocus(ptBR.finish.title);
   return (
     <section className="screen finish">
       {!reducedMotion && <Confetti />}
       <div className="cube-area">
-        <CubeCanvas
+        <CubeView
           baseState={base}
           moves={[]}
           position={0}
@@ -30,7 +32,7 @@ export function FinishPage({ reducedMotion, onRestart }: Props) {
         />
       </div>
       <div className="panel">
-        <h1 className="display title">{ptBR.finish.title}</h1>
+        <h1 className="display title" ref={headingRef} tabIndex={-1}>{ptBR.finish.title}</h1>
         <p className="lead">{ptBR.finish.body}</p>
         <button type="button" className="btn btn-primary" data-testid="finish-restart" onClick={onRestart}>
           {ptBR.finish.restart}

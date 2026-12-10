@@ -191,10 +191,38 @@ h2,
 }
 .notation summary {
   min-height: 48px;
+  padding: 8px 18px;
+  border: var(--outline-width) solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-weight: 800;
+}
+/* Shared disclosure look: no native marker, a chevron that turns when open. */
+summary {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   cursor: pointer;
-  font-weight: 700;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '';
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: translateY(-20%) rotate(45deg);
+}
+details[open] > summary::after {
+  transform: translateY(20%) rotate(225deg);
+}
+.notation[open] > summary {
+  margin-bottom: 8px;
 }
 
 .btn {
@@ -244,14 +272,13 @@ h2,
 .link {
   align-self: center;
   min-height: 48px;
-  padding: 8px 12px;
+  padding: 8px 18px;
   font: inherit;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--color-ink);
-  background: none;
-  border: 0;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  background: var(--color-surface);
+  border: var(--outline-width) solid var(--color-ink);
+  border-radius: 999px;
   cursor: pointer;
 }
 
@@ -334,7 +361,8 @@ h2,
     animation: pop 0.45s ease-out;
   }
   .confetti-piece {
-    animation: fall linear infinite;
+    /* One pass only (about 4s in total), then the pieces stay out of sight. */
+    animation: fall linear 1 forwards;
   }
   @keyframes pop {
     0% {
@@ -351,9 +379,11 @@ h2,
   }
   @keyframes fall {
     from {
+      opacity: 1;
       transform: translateY(-20px) rotate(0deg);
     }
     to {
+      opacity: 1;
       transform: translateY(105vh) rotate(540deg);
     }
   }
@@ -377,6 +407,7 @@ h2,
 .confetti-piece {
   position: absolute;
   top: 0;
+  opacity: 0; /* hidden until its own animation starts */
   width: 12px;
   height: 18px;
   border: 2px solid var(--color-ink);
@@ -396,9 +427,6 @@ h2,
 }
 .hold summary {
   min-height: 40px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
   font-weight: 800;
 }
 .hold p {

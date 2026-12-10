@@ -10,8 +10,8 @@ export function Confetti() {
           style={{
             left: `${(i * 37) % 100}%`,
             background: COLORS[i % COLORS.length],
-            animationDelay: `${(i % 10) * 0.25}s`,
-            animationDuration: `${3 + (i % 5) * 0.6}s`,
+            animationDelay: `${(i % 10) * 0.1}s`,
+            animationDuration: `${2 + (i % 5) * 0.4}s`,
           }}
         />
       ))}

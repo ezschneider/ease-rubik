@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { createSolved } from '../cube';
-import { CubeCanvas } from '../scene';
+import { CubeView } from '../components/CubeView.tsx';
+import { useScreenFocus } from '../components/useScreenFocus.ts';
 import { ptBR } from '../i18n/pt-BR.ts';
 
 interface Props {
@@ -14,10 +15,11 @@ const noop = () => {};
 
 export function HomePage({ hasSaved,reducedMotion, onStart, onResume }: Props) {
   const base = useMemo(() => createSolved(), []);
+  const headingRef = useScreenFocus(ptBR.appName, false);
   return (
     <section className="screen home">
       <div className="cube-area">
-        <CubeCanvas
+        <CubeView
           baseState={base}
           moves={[]}
           position={0}
@@ -30,7 +32,7 @@ export function HomePage({ hasSaved,reducedMotion, onStart, onResume }: Props) {
         />
       </div>
       <div className="panel">
-        <h1 className="display title">{ptBR.appName}</h1>
+        <h1 className="display title" ref={headingRef} tabIndex={-1}>{ptBR.appName}</h1>
         <p className="lead">{ptBR.tagline}</p>
         <button type="button" className="btn btn-primary" data-testid="home-start" onClick={onStart}>
           {ptBR.home.start}

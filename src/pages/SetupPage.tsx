@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 import { createSolved, seededScramble } from '../cube';
-import { CubeCanvas, type Speed } from '../scene';
+import type { Speed } from '../scene';
+import { CubeView } from '../components/CubeView.tsx';
+import { useScreenFocus } from '../components/useScreenFocus.ts';
 import { ptBR } from '../i18n/pt-BR.ts';
 import { moveToWords } from '../components/moveWords.ts';
 import { usePlayback } from '../components/playback.ts';
@@ -17,6 +19,7 @@ interface Props {
 export function SetupPage({ seed,reducedMotion, initialSpeed, onReady }: Props) {
   const scramble = useMemo(() => seededScramble(seed), [seed]);
   const base = useMemo(() => createSolved(), []);
+  const headingRef = useScreenFocus(ptBR.setup.title);
   const pb = usePlayback(scramble.length, 0, initialSpeed);
   const { position, playing, speed } = pb.state;
   const started = position > 0 || playing;
@@ -33,10 +36,12 @@ export function SetupPage({ seed,reducedMotion, initialSpeed, onReady }: Props) 
   return (
     <section className="screen step-screen setup-screen">
       <div className="step-head">
-        <h1 className="display h1">{ptBR.setup.title}</h1>
+        <h1 className="display h1" ref={headingRef} tabIndex={-1}>
+          {ptBR.setup.title}
+        </h1>
       </div>
       <div className="cube-area">
-        <CubeCanvas
+        <CubeView
           baseState={base}
           moves={scramble}
           position={position}

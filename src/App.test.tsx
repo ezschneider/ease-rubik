@@ -40,6 +40,9 @@ describe('flow', () => {
     await toStepOne();
     expect(screen.getByTestId('step-title').textContent).toBe('A margarida');
     expect(screen.getByText('Passo 1 de 8')).toBeTruthy();
+    expect(document.title).toBe('A margarida - ease-rubik');
+    expect(document.activeElement).toBe(screen.getByTestId('step-title'));
+    expect(screen.getByRole('img', { name: 'Cubo mágico em 3D' })).toBeTruthy();
     expect(screen.queryByTestId('step-next-stage')).toBeNull();
   });
 

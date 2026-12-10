@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { CubeState, Stage } from '../cube';
-import { CubeCanvas, type Speed } from '../scene';
+import type { Speed } from '../scene';
+import { CubeView } from '../components/CubeView.tsx';
+import { useScreenFocus } from '../components/useScreenFocus.ts';
 import { ptBR } from '../i18n/pt-BR.ts';
 import { moveToWords } from '../components/moveWords.ts';
 import { usePlayback } from '../components/playback.ts';
@@ -24,6 +26,7 @@ export function StepPage(props: Props) {
   const { stage, stageIndex, stageCount } = props;
   const text = ptBR.stages[stage.id];
   const total = stage.moves.length;
+  const headingRef = useScreenFocus(text.title);
   const pb = usePlayback(total, stageIndex, props.initialSpeed);
   const { position, playing, speed } = pb.state;
   const [helpOpen, setHelpOpen] = useState(false);
@@ -52,12 +55,12 @@ export function StepPage(props: Props) {
           <p className="hint step-count">{ptBR.step.stepOf(stageIndex + 1, stageCount)}</p>
           <Dots total={stageCount} current={stageIndex} />
         </div>
-        <h1 className="display h1" data-testid="step-title">
+        <h1 className="display h1" data-testid="step-title" ref={headingRef} tabIndex={-1}>
           {text.title}
         </h1>
       </div>
       <div className="cube-area">
-        <CubeCanvas
+        <CubeView
           baseState={props.baseState}
           moves={stage.moves}
           position={position}

@@ -2,7 +2,9 @@ import type { StageId } from '../cube';
 
 export const ptBR = {
   appName: 'ease-rubik',
-  tagline: 'Resolva o cubo mágico, um passinho de cada vez.',
+  docTitle: (screenTitle: string) => `${screenTitle} - ease-rubik`,
+  cubeLabel: 'Cubo mágico em 3D',
+  tagline:'Resolva o cubo mágico, um passinho de cada vez.',
   home: {
     start: 'Começar',
     resume: 'Continuar de onde parei',

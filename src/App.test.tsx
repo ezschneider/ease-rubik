@@ -61,7 +61,7 @@ describe('flow', () => {
     expect(screen.getByTestId('move-text').textContent).toContain('Aperte');
 
     fireEvent.keyDown(window, { key: 'ArrowRight' });
-    expect(screen.getByTestId('move-text').textContent).toMatch(/^Gire a face/);
+    expect(screen.getByTestId('move-text').textContent).toMatch(/^Gire o lado/);
     fireEvent.keyDown(window, { key: 'ArrowLeft' });
     expect(screen.getByTestId('move-text').textContent).toContain('Aperte');
 

@@ -259,9 +259,6 @@ details[open] > summary::after {
   max-width: 420px;
   align-self: center;
 }
-.btn-accent {
-  background: var(--color-accent);
-}
 .btn-small {
   padding: 6px 14px;
 }
@@ -282,50 +279,12 @@ details[open] > summary::after {
   cursor: pointer;
 }
 
-/* Controls grid: Play (primary) on top, three nav buttons below, speed last.
-   When the stage ends the slot takes the top row and Play moves into the third nav cell. */
-.controls {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.step-controls {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
 }
-.btn-play {
-  grid-column: 1 / -1;
-  min-height: 64px;
-  font-size: 1.4rem;
-  width: 100%;
-}
-.btn-nav,
-.controls-done .btn-play {
-  min-width: 0;
-  min-height: 48px;
-  padding: 6px 4px;
-  font-size: 1rem;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-.primary-slot {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  display: flex;
-}
-.primary-slot > .btn {
-  width: 100%;
-  max-width: none;
-}
-.controls-done .btn-prev {
-  grid-column: 1;
-  grid-row: 2;
-}
-.controls-done .btn-next {
-  grid-column: 2;
-  grid-row: 2;
-}
-.controls-done .btn-play {
-  grid-column: 3;
-  grid-row: 2;
-  width: auto;
-}
+
 .controls-row {
   display: flex;
   flex-wrap: wrap;
@@ -334,18 +293,9 @@ details[open] > summary::after {
 .controls-row > .btn {
   flex: 1 1 140px;
 }
-.speed {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 8px;
-}
-.speed .btn-small {
-  padding: 6px 10px;
-}
-.speed-label {
-  font-weight: 700;
+.step-controls .controls-row > .btn {
+  padding-inline: 8px;
+  white-space: nowrap;
 }
 .goal {
   font-size: 1rem;
@@ -562,7 +512,6 @@ details[open] > summary::after {
 
 /* Secondary text: never below the 18px base, readable weight. */
 .hint,
-.speed-label,
 .step-count {
   font-size: 1rem;
   font-weight: 700;

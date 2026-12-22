@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { seedSession } from './helpers';
 
-test('keyboard only: Tab focus, Space, arrows, Enter', async ({ page }) => {
+test('keyboard only: Tab focus, arrows, Space, Enter', async ({ page }) => {
   await seedSession(page, 0);
   await page.goto('/');
 
@@ -26,24 +26,21 @@ test('keyboard only: Tab focus, Space, arrows, Enter', async ({ page }) => {
   const moveOf = async () => (await page.getByTestId('move-text').textContent()) ?? '';
   const initial = await moveOf();
 
+  const settled = () => expect(page.getByTestId('control-next')).toHaveAttribute('aria-disabled', 'false');
+  await settled();
   await page.keyboard.press('ArrowRight');
   await expect.poll(moveOf).not.toBe(initial);
-  const afterOne = await moveOf();
+  await settled();
   await page.keyboard.press('ArrowLeft');
   await expect.poll(moveOf, { timeout: 10_000 }).toBe(initial);
-  expect(afterOne).not.toBe('');
 
-  // Space plays, Space pauses.
-  await page.keyboard.press('Space');
-  await expect(page.getByTestId('control-play')).toContainText(/pausar/i);
-  await page.keyboard.press('Space');
-  await expect(page.getByTestId('control-play')).not.toContainText(/pausar/i);
-
-  // Speed up and play to the end with the keyboard, then Enter for next step.
-  await page.getByTestId('speed-1.5').click();
-  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-  await page.keyboard.press('Space');
-  await page.getByTestId('step-next-stage').waitFor({ timeout: 150_000 });
+  // Space shows one turn at a time until the step ends, then Enter goes to the next step.
+  const done = page.getByTestId('step-next-stage');
+  while (!(await done.isVisible())) {
+    await expect(page.getByTestId('control-next').or(done)).toHaveAttribute('aria-disabled', 'false');
+    await page.keyboard.press('Space');
+  }
+  await expect(done).toHaveAttribute('aria-disabled', 'false');
   const title = await page.getByTestId('step-title').textContent();
   await page.keyboard.press('Enter');
   await expect.poll(async () => page.getByTestId('step-title').textContent()).not.toBe(title);

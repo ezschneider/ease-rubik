@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import type { CubeState, Stage } from '../cube';
-import type { Speed } from '../scene';
 import { CubeView } from '../components/CubeView.tsx';
 import { useScreenFocus } from '../components/useScreenFocus.ts';
 import { ptBR } from '../i18n/pt-BR.ts';
 import { moveToWords } from '../components/moveWords.ts';
-import { usePlayback } from '../components/playback.ts';
-import { PlaybackControls } from '../components/PlaybackControls.tsx';
+import { useSteps } from '../components/steps.ts';
+import { StepControls } from '../components/StepControls.tsx';
 import { Dots } from '../components/Dots.tsx';
 import { useShortcuts } from '../components/useShortcuts.ts';
 
@@ -15,9 +14,7 @@ interface Props {
   stageIndex: number;
   stageCount: number;
   baseState: CubeState;
-  initialSpeed: Speed;
   reducedMotion: boolean;
-  onSpeedChange: (s: Speed) => void;
   onNextStage: () => void;
   onRestart: () => void;
 }
@@ -27,26 +24,30 @@ export function StepPage(props: Props) {
   const text = ptBR.stages[stage.id];
   const total = stage.moves.length;
   const headingRef = useScreenFocus(text.title);
-  const pb = usePlayback(total, stageIndex, props.initialSpeed);
-  const { position, playing, speed } = pb.state;
+  const steps = useSteps(total);
+  const { position, shown, turning } = steps;
+  // Bumped to remount the cube when the child starts this stage over.
+  const [round, setRound] = useState(0);
   const [helpOpen, setHelpOpen] = useState(false);
   const [cameraSignal, setCameraSignal] = useState(0);
-  const finished = position >= total;
-  const current = position > 0 ? stage.moves[position - 1] : null;
+  const finished = shown >= total;
+  const current = shown > 0 ? stage.moves[shown - 1] : null;
   const words = current ? moveToWords(current) : total === 0 ? ptBR.step.nothingToDo : ptBR.step.notStarted;
   const isLast = stageIndex === stageCount - 1;
+  const nextStage = () => {
+    if (!turning) props.onNextStage();
+  };
+  const restartStage = () => {
+    steps.reset();
+    setRound((n) => n + 1);
+  };
 
   useShortcuts({
-    toggle: pb.toggle,
-    prev: pb.prev,
-    next: pb.next,
-    confirm: finished ? props.onNextStage : undefined,
+    toggle: steps.next,
+    prev: steps.prev,
+    next: steps.next,
+    confirm: finished ? nextStage : undefined,
   });
-
-  const setSpeed = (s: Speed) => {
-    pb.setSpeed(s);
-    props.onSpeedChange(s);
-  };
 
   return (
     <section className="screen step-screen">
@@ -62,15 +63,16 @@ export function StepPage(props: Props) {
       </div>
       <div className="cube-area">
         <CubeView
+          key={round}
           baseState={props.baseState}
           moves={stage.moves}
           position={position}
-          speed={speed}
+          speed={1}
           reducedMotion={props.reducedMotion}
           mood="idle"
           showNextMove={position < total}
           resetCameraSignal={cameraSignal}
-          onPositionReached={pb.onPositionReached}
+          onPositionReached={steps.onReached}
         />
         <button type="button" className="btn btn-small recenter" onClick={() => setCameraSignal((n) => n + 1)}>
           {ptBR.step.centerCamera}
@@ -81,29 +83,21 @@ export function StepPage(props: Props) {
           <p className="move-now" data-testid="move-text">
             {words}
           </p>
-          {total > 0 && <p className="hint">{ptBR.step.moveOf(position, total)}</p>}
+          {total > 0 && <p className="hint">{ptBR.step.moveOf(shown, total)}</p>}
+          {shown > 0 && !finished && <p className="goal">{ptBR.setup.copyHint}</p>}
           <div className="sr-only" aria-live="polite">
             {words}
           </div>
         </div>
 
-        <PlaybackControls
-          playing={playing}
-          position={position}
-          total={total}
-          speed={speed}
-          onToggle={pb.toggle}
-          onPrev={pb.prev}
-          onNext={pb.next}
-          onReplay={pb.replay}
-          onSpeed={setSpeed}
-          slot={
-            finished && (
-              <button type="button" className="btn btn-primary pop btn-slot" data-testid="step-next-stage" onClick={props.onNextStage}>
-                {isLast ? ptBR.step.lastStage : ptBR.step.nextStage}
-              </button>
-            )
-          }
+        <StepControls
+          label={finished ? (isLast ? ptBR.step.lastStage : ptBR.step.nextStage) : shown === 0 ? ptBR.controls.next : ptBR.setup.next}
+          testId={finished ? 'step-next-stage' : 'control-next'}
+          onPrimary={finished ? nextStage : steps.next}
+          shown={shown}
+          turning={turning}
+          onPrev={steps.prev}
+          onAgain={steps.again}
         />
 
         <details className="notation">
@@ -126,10 +120,10 @@ export function StepPage(props: Props) {
               ))}
             </ul>
             <div className="controls-row">
-              <button type="button" className="btn" onClick={pb.prev} disabled={position === 0}>
+              <button type="button" className="btn" onClick={steps.prev} disabled={position === 0}>
                 {ptBR.step.help.goBack}
               </button>
-              <button type="button" className="btn" onClick={pb.replay} disabled={total === 0}>
+              <button type="button" className="btn" onClick={restartStage} disabled={position === 0}>
                 {ptBR.step.help.replay}
               </button>
               <button type="button" className="btn" onClick={props.onRestart}>

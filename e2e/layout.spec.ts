@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { seedSession, waitSceneReady } from './helpers';
+import { playStepToEnd, scrambleAll, seedSession, waitSceneReady } from './helpers';
 
 async function expectInViewport(page: Page, testId: string | null, selector?: string) {
   const loc = testId ? page.getByTestId(testId) : page.locator(selector!).first();
@@ -13,18 +13,18 @@ async function expectInViewport(page: Page, testId: string | null, selector?: st
 }
 
 for (const vp of [{ width: 360, height: 740 }, { width: 1440, height: 900 }]) {
-  test(`step 1: canvas and play button inside first viewport at ${vp.width}x${vp.height}`, async ({ page }) => {
+  test(`step 1: canvas and main button inside first viewport at ${vp.width}x${vp.height}`, async ({ page }) => {
     await page.setViewportSize(vp);
     await seedSession(page, 0);
     await page.goto('/');
     await page.getByTestId('home-resume').click();
     await waitSceneReady(page);
     await expectInViewport(page, null, 'canvas');
-    await expectInViewport(page, 'control-play');
+    await expectInViewport(page, 'control-next');
     await expectInViewport(page, 'move-text');
   });
 
-  test(`setup: canvas and play button inside first viewport at ${vp.width}x${vp.height}`, async ({ page }) => {
+  test(`setup: canvas and main button inside first viewport at ${vp.width}x${vp.height}`, async ({ page }) => {
     await page.setViewportSize(vp);
     await page.goto('/');
     await page.getByTestId('home-start').click();
@@ -33,7 +33,9 @@ for (const vp of [{ width: 360, height: 740 }, { width: 1440, height: 900 }]) {
     await expectInViewport(page, 'setup-scramble');
     await page.getByTestId('setup-scramble').click();
     await expectInViewport(page, null, 'canvas');
-    await expectInViewport(page, 'control-play');
+    await expectInViewport(page, 'move-text');
+    await expectInViewport(page, 'control-next');
+    await expectInViewport(page, 'control-again');
   });
 }
 
@@ -56,27 +58,22 @@ test('step 8 end at 360x740: primary button inside viewport, nav buttons single-
   await page.getByTestId('home-resume').click();
   await waitSceneReady(page);
   await expectSingleLine(page, 'control-prev');
-  await expectSingleLine(page, 'control-next');
-  await page.getByTestId('speed-1.5').click();
-  await page.getByTestId('control-play').click();
-  await page.getByTestId('step-next-stage').waitFor({ timeout: 150_000 });
+  await expectSingleLine(page, 'control-again');
+  await playStepToEnd(page);
   await expectInViewport(page, 'step-next-stage');
-  await expectInViewport(page, 'control-play');
   await expectSingleLine(page, 'control-prev');
-  await expectSingleLine(page, 'control-next');
+  await expectSingleLine(page, 'control-again');
 });
 
 test('setup done at 360x740: ready button inside viewport', async ({ page }) => {
   await page.setViewportSize(PHONE);
   await page.goto('/');
   await page.getByTestId('home-start').click();
-  await page.getByTestId('setup-scramble').click();
-  await page.getByTestId('speed-1.5').click();
-  await page.getByTestId('setup-ready').waitFor({ timeout: 120_000 });
+  await scrambleAll(page);
   await expectInViewport(page, 'setup-ready');
   await expectInViewport(page, null, 'canvas');
   await expectSingleLine(page, 'control-prev');
-  await expectSingleLine(page, 'control-next');
+  await expectSingleLine(page, 'control-again');
 });
 
 test('focus moves to the h1 after every screen change', async ({ page }) => {
@@ -86,18 +83,14 @@ test('focus moves to the h1 after every screen change', async ({ page }) => {
   const h1Focused = () => page.evaluate(() => document.activeElement === document.querySelector('h1'));
   await page.getByTestId('home-start').click();
   await expect.poll(h1Focused).toBe(true); // setup
-  await page.getByTestId('setup-scramble').click();
-  await page.getByTestId('speed-1.5').click();
-  await page.getByTestId('setup-ready').waitFor({ timeout: 120_000 });
+  await scrambleAll(page);
   await page.getByTestId('setup-ready').click();
   await expect(page.getByTestId('step-title')).toBeVisible();
   await expect.poll(h1Focused).toBe(true); // step 1
   await page.reload();
   await page.getByTestId('home-resume').click();
   await expect.poll(h1Focused).toBe(true); // step 8
-  await page.getByTestId('speed-1.5').click();
-  await page.getByTestId('control-play').click();
-  await page.getByTestId('step-next-stage').waitFor({ timeout: 150_000 });
+  await playStepToEnd(page);
   await page.getByTestId('step-next-stage').click();
   await expect(page.getByTestId('finish-restart')).toBeVisible();
   await expect.poll(h1Focused).toBe(true); // finish

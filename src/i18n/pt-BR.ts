@@ -15,8 +15,10 @@ export const ptBR = {
     holdTitle: 'Como segurar o cubo',
     holdBody:
       'Deixe o centro amarelo para cima e o verde virado para você. Direita, esquerda e frente valem assim.',
-    scrambleIntro: 'Aperte “Embaralhar” e copie cada giro no seu cubo.',
+    scrambleIntro: 'Vamos embaralhar juntos, um giro de cada vez.',
     scramble: 'Embaralhar',
+    copyHint: 'Faça esse giro no seu cubo.',
+    next: 'Fiz! Próximo',
     ready: 'Estou pronto',
     doneHint: 'Igual ao da tela? Então vamos!',
     mismatchHint: 'Se o seu cubo ficou diferente, use “Anterior” e copie de novo com calma.',
@@ -24,7 +26,7 @@ export const ptBR = {
   step: {
     stepOf: (n: number, total: number) => `Passo ${n} de ${total}`,
     moveOf: (n: number, total: number) => `Giro ${n} de ${total}`,
-    notStarted: 'Aperte “Tocar” para ver o primeiro giro.',
+    notStarted: 'Aperte “Próximo” para ver o primeiro giro.',
     nothingToDo: 'Esta parte já está pronta no seu cubo. Pode seguir em frente!',
     showNotation: 'Ver o código do giro',
     notationLabel: 'Código deste giro:',
@@ -48,15 +50,9 @@ export const ptBR = {
     legend: 'Os ponteiros do relógio giram para a direita, olhando de frente para aquele lado.',
   },
   controls: {
-    play: 'Tocar',
-    pause: 'Pausar',
-    resume: 'Continuar',
-    again: 'Repetir',
-    replay: 'Repetir',
-    prev: 'Anterior',
     next: 'Próximo',
-    speed: 'Velocidade',
-    speedOption: (s: number) => `${String(s).replace('.', ',')}x`,
+    prev: 'Anterior',
+    again: 'Ver de novo',
     group: 'Controles do giro',
   },
   finish: {

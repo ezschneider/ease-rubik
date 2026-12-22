@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { QA_DIR, VIEWPORTS, seedSession, startScramble, waitSceneReady, waitScrambleDone } from './helpers';
+import { QA_DIR, VIEWPORTS, playStepToEnd, scrambleAll, seedSession, waitSceneReady } from './helpers';
 
 // No scrolling before shots: the first viewport must already show cube + move text + controls.
 for (const vp of VIEWPORTS) {
@@ -15,8 +15,12 @@ for (const vp of VIEWPORTS) {
     await waitSceneReady(page);
     await page.waitForTimeout(2000); // let the cube meshes render before the shot
     await shot('setup');
-    await startScramble(page);
-    await waitScrambleDone(page);
+    await page.getByTestId('setup-scramble').click();
+    await page.waitForTimeout(800);
+    await shot('setup-mid');
+    await page.getByTestId('control-prev').click();
+    await expect(page.getByTestId('setup-scramble')).toHaveAttribute('aria-disabled', 'false');
+    await scrambleAll(page);
     await page.waitForTimeout(800);
     await shot('setup-done');
 
@@ -27,9 +31,8 @@ for (const vp of VIEWPORTS) {
     await waitSceneReady(page);
     await page.waitForTimeout(2000); // let the cube meshes render before the shot
     await shot('step1-start');
-    await page.getByTestId('speed-0.5').click();
-    await page.getByTestId('control-play').click();
-    await page.waitForTimeout(500);
+    await page.getByTestId('control-next').click();
+    await page.waitForTimeout(150);
     await shot('step1-mid-move');
 
 
@@ -47,9 +50,7 @@ for (const vp of VIEWPORTS) {
     await page.getByTestId('home-resume').click();
     await waitSceneReady(page);
     await page.waitForTimeout(2000); // let the cube meshes render before the shot
-    await page.getByTestId('speed-1.5').click();
-    await page.getByTestId('control-play').click();
-    await page.getByTestId('step-next-stage').waitFor({ timeout: 150_000 });
+    await playStepToEnd(page);
     await shot('step8-done');
     await page.getByTestId('step-next-stage').click();
     await expect(page.getByTestId('finish-restart')).toBeVisible();

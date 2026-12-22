@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CubeCanvasProps } from './scene/types.ts';
 
@@ -27,12 +27,49 @@ afterEach(() => {
 
 async function toStepOne() {
   fireEvent.click(screen.getByTestId('home-start'));
+  await scrambleAll();
+  fireEvent.click(screen.getByTestId('setup-ready'));
+}
+
+const settled = (testId: string) =>
+  waitFor(() => expect(screen.getByTestId(testId).getAttribute('aria-disabled')).toBe('false'));
+
+/** Taps through the scramble, one turn at a time. */
+async function scrambleAll() {
   fireEvent.click(screen.getByTestId('setup-scramble'));
-  const ready = await screen.findByTestId('setup-ready', undefined, { timeout: 4000 });
-  fireEvent.click(ready);
+  for (let i = 1; i < 22; i++) {
+    await settled('control-next');
+    fireEvent.click(screen.getByTestId('control-next'));
+  }
+  await settled('setup-ready');
 }
 
 describe('flow', () => {
+  it('scrambles one turn per tap and can show a turn again', async () => {
+    render(<App />);
+    fireEvent.click(screen.getByTestId('home-start'));
+    const position = () => screen.getByTestId('cube-canvas').getAttribute('data-position');
+
+    fireEvent.click(screen.getByTestId('setup-scramble'));
+    await settled('control-next');
+    expect(position()).toBe('1');
+    // A second tap while the cube is still turning is ignored.
+    fireEvent.click(screen.getByTestId('control-next'));
+    fireEvent.click(screen.getByTestId('control-next'));
+    expect(position()).toBe('2');
+    await settled('control-next');
+
+    const words = screen.getByTestId('move-text').textContent;
+    fireEvent.click(screen.getByTestId('control-again'));
+    expect(position()).toBe('1');
+    expect(screen.getByTestId('move-text').textContent).toBe(words);
+    await settled('control-again');
+    expect(position()).toBe('2');
+
+    fireEvent.click(screen.getByTestId('control-prev'));
+    expect(position()).toBe('1');
+  });
+
   it('Home -> Setup -> Step 1', async () => {
     render(<App />);
     expect(screen.getByText('Pegue seu cubo e vamos juntos!')).toBeTruthy();
@@ -60,18 +97,20 @@ describe('flow', () => {
     await toStepOne();
     expect(screen.getByTestId('move-text').textContent).toContain('Aperte');
 
+    await settled('control-next');
     fireEvent.keyDown(window, { key: 'ArrowRight' });
     expect(screen.getByTestId('move-text').textContent).toMatch(/^Gire o lado/);
+    await settled('control-next');
     fireEvent.keyDown(window, { key: 'ArrowLeft' });
     expect(screen.getByTestId('move-text').textContent).toContain('Aperte');
 
-    fireEvent.keyDown(window, { key: ' ' });
-    await waitFor(() => expect(screen.getByTestId('step-next-stage')).toBeTruthy(), { timeout: 4000 });
-    await act(async () => {});
-    // Stage ended: Play is demoted to a secondary "Repetir", the next-step button is the primary.
-    expect(screen.getByTestId('control-play').className).not.toContain('btn-accent');
-    expect(screen.getByTestId('control-play').textContent).toContain('Repetir');
+    // Nothing plays by itself: one tap per turn until the next-stage button shows up.
+    while (!screen.queryByTestId('step-next-stage')) {
+      await settled('control-next');
+      fireEvent.click(screen.getByTestId('control-next'));
+    }
     expect(screen.getByTestId('step-next-stage').className).toContain('btn-primary');
+    await settled('step-next-stage');
     fireEvent.keyDown(window, { key: 'Enter' });
     expect(screen.getByTestId('step-title').textContent).toBe('A cruz branca');
   });

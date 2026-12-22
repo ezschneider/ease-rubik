@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { applyMoves, createSolved, seededScramble, solveByStages } from './cube';
-import type { Speed } from './scene';
 import { clearSession, loadSession, saveSession } from './components/storage.ts';
 import { useReducedMotion } from './components/useReducedMotion.ts';
 import { HomePage } from './pages/HomePage.tsx';
@@ -16,7 +15,6 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>('home');
   const [seed, setSeed] = useState(newSeed);
   const [stageIndex, setStageIndex] = useState(0);
-  const [speed, setSpeed] = useState<Speed>(1);
   const [saved, setSaved] = useState(loadSession);
   const reducedMotion = useReducedMotion();
 
@@ -72,7 +70,6 @@ export default function App() {
             key={seed}
             seed={seed}
             reducedMotion={reducedMotion}
-            initialSpeed={speed}
             onReady={() => goToStage(0)}
           />
         )}
@@ -83,9 +80,7 @@ export default function App() {
             stageIndex={stageIndex}
             stageCount={stages.length}
             baseState={stageBase}
-            initialSpeed={speed}
             reducedMotion={reducedMotion}
-            onSpeedChange={setSpeed}
             onNextStage={() => (stageIndex + 1 >= stages.length ? finish() : goToStage(stageIndex + 1))}
             onRestart={startNew}
           />

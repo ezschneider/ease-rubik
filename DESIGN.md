@@ -20,7 +20,7 @@ Friendly children's-book / casual mobile game.
 ## Layout rules
 - Cube fully visible and centered at all viewports. At 360x740 the cube, move text and the main controls fit the first viewport without scrolling.
 - Touch targets >= 48px; visible focus ring; WCAG AA contrast.
-- One primary action per screen. Mid-stage it is Play; at the end of a stage "Próximo passo" (or "Estou pronto"/"Terminar") becomes the single yellow primary and replay is demoted.
+- One primary action per screen. Nothing plays by itself: the yellow primary shows one turn at a time, with "Anterior" and "Ver de novo" below it; at the end the same button becomes "Próximo passo" (or "Estou pronto"/"Terminar").
 - Wide screens: two columns (cube left, text/controls right), content centered, max width 1200px.
 
 ## Motion
@@ -28,5 +28,5 @@ Friendly children's-book / casual mobile game.
 - `prefers-reduced-motion`: no bounce/confetti/idle motion, slower turns.
 
 ## Accessibility
-- Keyboard: Space play/pause, ←/→ prev/next move, Enter next step. `aria-live` announces the current move. Focus moves to the new screen's heading on navigation; the canvas has a pt-BR accessible name.
+- Keyboard: Space/→ next move, ← previous move, Enter next step. `aria-live` announces the current move. Focus moves to the new screen's heading on navigation; the canvas has a pt-BR accessible name.
 - Decision (user): no color-blind symbol toggle and no alternate themes.

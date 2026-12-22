@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 export const VIEWPORTS = [
   { name: '360x740', width: 360, height: 740 },
@@ -16,16 +16,16 @@ export async function seedSession(page: Page, stageIndex: number, seed = 12345):
   );
 }
 
-export async function waitScrambleDone(page: Page): Promise<void> {
-  await page.getByTestId('setup-ready').waitFor({ timeout: 120_000 });
-}
-
-/** Plays the current step to its end, then returns the next-stage button click promise. */
-export async function playStepToEnd(page: Page, timeout = 150_000): Promise<void> {
-  // Some random scrambles leave a stage with zero moves: Play is disabled and "next stage" is already shown.
-  const play = page.getByTestId('control-play');
-  if (await play.isEnabled()) await play.click();
-  await page.getByTestId('step-next-stage').waitFor({ timeout });
+/** Taps through the current step, one turn at a time, until the next-stage button shows up. */
+export async function playStepToEnd(page: Page): Promise<void> {
+  const done = page.getByTestId('step-next-stage');
+  const next = page.getByTestId('control-next');
+  while (!(await done.isVisible())) {
+    // The last tap swaps this button for the next-stage one, so wait for either.
+    await expect(next.or(done)).toHaveAttribute('aria-disabled', 'false');
+    if (await next.isVisible()) await next.click();
+  }
+  await expect(done).toHaveAttribute('aria-disabled', 'false');
 }
 
 /** Waits until the WebGL canvas is visible. */
@@ -33,8 +33,10 @@ export async function waitSceneReady(page: Page): Promise<void> {
   await page.locator('canvas').first().waitFor({ state: 'visible' });
 }
 
-/** Starts the Setup scramble at 1.5x. Clicks immediately: the scramble-stall race is fixed. */
-export async function startScramble(page: Page): Promise<void> {
+/** Taps through the Setup scramble one turn at a time, until "Estou pronto" is shown. */
+export async function scrambleAll(page: Page): Promise<void> {
   await page.getByTestId('setup-scramble').click();
-  await page.getByTestId('speed-1.5').click();
+  // Playwright waits while the button is aria-disabled (cube still turning).
+  for (let i = 1; i < 22; i++) await page.getByTestId('control-next').click();
+  await expect(page.getByTestId('setup-ready')).toHaveAttribute('aria-disabled', 'false');
 }
